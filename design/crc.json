@@ -38,3 +38,22 @@
       "estacionamento"
     ]
   },
+  {
+    "name": "Veiculo",
+    "superclasses": "",
+    "subclasses": "",
+    "type": 1,
+    "responsibilities": [
+      "Placa",
+      "modelo",
+      "Tipo de Veiculo",
+      "Necessita Vaga Especial",
+      "Se alocar a uma vaga durante a permanencia",
+      "Disponibilizar seus dados",
+      "Ser identificado nas consultas por placa"
+    ],
+    "collaborators": [
+      "Vaga",
+      "TicketEstacionamento"
+    ]
+  },

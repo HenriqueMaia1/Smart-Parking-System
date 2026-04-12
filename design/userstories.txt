@@ -4,3 +4,16 @@
 * ⁠Adicionar tarifa
 * ⁠Informar tolerância de tempo
 * ⁠Editar valores cadastrados (Tarifa, número de vagas, pisos e etc)
+
+2) Como (Cliente) quero (Receber uma vaga) para (Estacionar)
+* Identificar tipo do veiculo 
+* ⁠Coletar informações do veículo(Placa, modelo, horário de entrada, etc)
+* ⁠Identificar necessidade de vaga especial 
+* ⁠Alocar para uma vaga condizente 
+* ⁠Se não tiver vaga, informar o cliente
+
+3) Como (Administrador do estacionamento) quero (Calcular valor do pagamento do cliente) para (cobrar)
+* Calcular tempo de permanência 
+* ⁠Verificar o valor da tarifa(Por hora) do veículo 
+* Retornar valor total
+* ⁠Se tiver na tolerância de tempo, não cobrar
