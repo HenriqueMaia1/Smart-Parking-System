@@ -17,3 +17,8 @@
 * ⁠Verificar o valor da tarifa(Por hora) do veículo 
 * Retornar valor total
 * ⁠Se tiver na tolerância de tempo, não cobrar
+
+4) Como (Cliente) quero (Pagar o  valor devido) para (Sair do estacionamento)
+* ⁠Registrar horário de saída 
+* ⁠Liberar saída com confirmação do pagamento 
+* ⁠Liberar vaga no sistema

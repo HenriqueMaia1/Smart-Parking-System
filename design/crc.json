@@ -57,3 +57,38 @@
       "TicketEstacionamento"
     ]
   },
+  {
+    "name": "TicketEstacionamento",
+    "superclasses": "",
+    "subclasses": "",
+    "type": 1,
+    "responsibilities": [
+      "Horario de entrada",
+      "Horario de Saida",
+      "Calcular tempo de permanencia",
+      "Informar se estao no estacionamento ou nao",
+      "Encerrar permanencia apos saida"
+    ],
+    "collaborators": [
+      "Veiculo",
+      "Pagamento",
+      "Vaga"
+    ]
+  },
+  {
+    "name": "Pagamento",
+    "superclasses": "",
+    "subclasses": "",
+    "type": 1,
+    "responsibilities": [
+      "Calcular valor total a pagar",
+      "Consultar tarifa ",
+      "informar valor",
+      "Confirmar pagamento",
+      "Autorizar saida"
+    ],
+    "collaborators": [
+      "TicketEstacionamento",
+      "Tarifa"
+    ]
+  },
