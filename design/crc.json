@@ -1,0 +1,40 @@
+[
+  {
+    "name": "Estacionamento",
+    "superclasses": "",
+    "subclasses": "",
+    "type": 1,
+    "responsibilities": [
+      "Numero de vagas",
+      "Numero de pisos",
+      "Numero de tipos de vaga",
+      "tempo tolerancia",
+      "Consultar vagas livres e ocupadas",
+      "atualizar cadastro do estacionamento",
+      "fornecer dados gerais para relatorios"
+    ],
+    "collaborators": [
+      "Vaga",
+      "Tarifa",
+      "Relatorio"
+    ]
+  },
+  {
+    "name": "Vaga",
+    "superclasses": "",
+    "subclasses": "",
+    "type": 1,
+    "responsibilities": [
+      "Tipo de vaga",
+      "Tipo de veiculo",
+      "Estado",
+      "Reservar vaga",
+      "liberar vaga",
+      "Informar piso/localização da vaga",
+      ""
+    ],
+    "collaborators": [
+      "veiculo",
+      "estacionamento"
+    ]
+  },

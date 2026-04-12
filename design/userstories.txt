@@ -1,0 +1,6 @@
+1) Como (Administrador do Estacionamento) eu quero (cadastrar meu estacionamento) para (controlar as vagas no sistema)                   
+* Informar número de vagas de cada tipo
+* ⁠Adicionar o número de pisos de estacionamento 
+* ⁠Adicionar tarifa
+* ⁠Informar tolerância de tempo
+* ⁠Editar valores cadastrados (Tarifa, número de vagas, pisos e etc)
