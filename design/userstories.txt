@@ -22,3 +22,14 @@
 * ⁠Registrar horário de saída 
 * ⁠Liberar saída com confirmação do pagamento 
 * ⁠Liberar vaga no sistema
+
+5) Como (Administrador do estacionamento) quero (Gerar um relatório) para (Obter informações do estacionamento)
+* Lista de vagas ocupadas 
+* Lista de vagas vazias 
+* ⁠Porcentagem de tipos de veículo que ocupam as vagas do estacionamento
+* ⁠Comparar ocupação entre os pisos
+
+6) Como (Cliente) quero (Consultar o sistema) para (Obter informações sobre o veículo )
+* Qual vaga o veículo está 
+* ⁠Quanto tempo o veículo está no estacionamento 
+* ⁠Qual o preço até o momento
