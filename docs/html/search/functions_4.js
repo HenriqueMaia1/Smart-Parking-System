@@ -1,0 +1,28 @@
+var searchData=
+[
+  ['gerarlistadevagas_0',['gerarListaDeVagas',['../class_relatorio.html#a2af100f7a05a62c63e159d88403ba13c',1,'Relatorio']]],
+  ['gerarlistadevagasvazias_1',['gerarListaDeVagasVazias',['../class_relatorio.html#ace576a6c0f2138b3ed22dc716faac360',1,'Relatorio']]],
+  ['gerarrelatorioadministrador_2',['gerarRelatorioAdministrador',['../class_relatorio.html#a3078d40bf1128a49671e7c08b0f17bcb',1,'Relatorio']]],
+  ['gerarrelatoriocliente_3',['gerarRelatorioCliente',['../class_relatorio.html#ab3817ce89b1e763d83349ae9e7106990',1,'Relatorio']]],
+  ['getestadovaga_4',['getEstadoVaga',['../class_vaga.html#a329649c5ea2744da305e795c3aafb85e',1,'Vaga']]],
+  ['gethorarioentrada_5',['getHorarioEntrada',['../class_ticket_estacionamento.html#a8dd9e8d7a3280f82829b768a3fccb33b',1,'TicketEstacionamento']]],
+  ['gethorariosaida_6',['getHorarioSaida',['../class_ticket_estacionamento.html#af230fe1d31351b9fe74864665a07503b',1,'TicketEstacionamento']]],
+  ['getlistatarifas_7',['getListaTarifas',['../class_estacionamento.html#ad160f885c90e8e3754b21cc258c41a57',1,'Estacionamento']]],
+  ['getlistavagas_8',['getListaVagas',['../class_estacionamento.html#a068f99800651c98959aa6ccb62b0178f',1,'Estacionamento']]],
+  ['getmodelo_9',['getModelo',['../class_veiculo.html#a00d7b25a396ac651e679735f8e0924b3',1,'Veiculo']]],
+  ['getpisos_10',['getPisos',['../class_estacionamento.html#ae15aae1af8aa553880fb261bbb9c647b',1,'Estacionamento']]],
+  ['getplaca_11',['getPlaca',['../class_veiculo.html#a0840e855e75a9acae32163e658c38cce',1,'Veiculo']]],
+  ['gettarifaportipo_12',['getTarifaPorTipo',['../class_estacionamento.html#a91ac25e9b13ee14909ef63d13a80012c',1,'Estacionamento']]],
+  ['getticket_13',['getTicket',['../class_veiculo.html#a847577e1a46cab2f74c901ebfb2fceb2',1,'Veiculo']]],
+  ['gettipovaga_14',['getTipoVaga',['../class_vaga.html#a24d61c22dd20e8eb5ba980c79aa64527',1,'Vaga::getTipoVaga()'],['../class_veiculo.html#a5512600f397f55c474d08fbd8954e1c8',1,'Veiculo::getTipoVaga()']]],
+  ['gettipoveiculo_15',['getTipoVeiculo',['../class_vaga.html#ac8bcbc8d0690f2dad2e4981d01350dce',1,'Vaga::getTipoVeiculo()'],['../class_veiculo.html#a2ac91c5537b8cf159b1e1677e4011ae4',1,'Veiculo::getTipoVeiculo()']]],
+  ['gettolerancia_16',['getTolerancia',['../class_estacionamento.html#a527a0b745cf93a472ef9e078d29ad6a5',1,'Estacionamento']]],
+  ['gettotalvagas_17',['getTotalVagas',['../class_estacionamento.html#a9ff9ad1dd7fbd66eafe541c40df601f0',1,'Estacionamento']]],
+  ['getvaga_18',['getVaga',['../class_estacionamento.html#a9c74f161f88f6c5387b5faf55dbbbe08',1,'Estacionamento::getVaga()'],['../class_ticket_estacionamento.html#a1a1384b91dc422ac702712a5c5746c6f',1,'TicketEstacionamento::getVaga()']]],
+  ['getvagaatual_19',['getVagaAtual',['../class_veiculo.html#a9f623302b7f39e00ab03c3c8b58bf850',1,'Veiculo']]],
+  ['getvagasdeficiente_20',['getVagasDeficiente',['../class_estacionamento.html#a9b2521dd6c8b33641e2ba92d8915395d',1,'Estacionamento']]],
+  ['getvagasidoso_21',['getVagasIdoso',['../class_estacionamento.html#a7fb3de6fcf43df6d4fcff00a57779425',1,'Estacionamento']]],
+  ['getvagaspadrao_22',['getVagasPadrao',['../class_estacionamento.html#a2b2b32235473452eb114a5f15f6f283d',1,'Estacionamento']]],
+  ['getvalorporhora_23',['getValorPorHora',['../class_tarifa.html#a7fabfca095d40b006945a073b22e1f67',1,'Tarifa']]],
+  ['getveiculo_24',['getVeiculo',['../class_ticket_estacionamento.html#afddd84b2ed6367b334f6b1396338ac3e',1,'TicketEstacionamento::getVeiculo()'],['../class_vaga.html#a3e8f51f3ca6ec015d6f350016a5d7dbb',1,'Vaga::getVeiculo()']]]
+];
