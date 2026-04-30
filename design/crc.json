@@ -30,8 +30,7 @@
       "Estado",
       "Reservar vaga",
       "liberar vaga",
-      "Informar piso/localização da vaga",
-      ""
+      "Informar piso/localização da vaga"
     ],
     "collaborators": [
       "veiculo",
