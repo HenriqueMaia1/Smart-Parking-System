@@ -24,7 +24,6 @@ class Vaga {
         TipoVeiculo tipoVeiculo; //Caminhao, carro, moto
         Veiculo veiculo; //Veiculo que ocupa a vaga
         EstadoVaga estado; //Livre, ocupada
-        std::string localizacao; //Qual piso estaria
     
     public:
         //Construtor
@@ -36,7 +35,6 @@ class Vaga {
         TipoVeiculo getTipoVeiculo();
         Veiculo getVeiculo();
         EstadoVaga getEstadoVaga();
-        std::string getLocalizacao();
         bool temVeiculo();
         
         //Setters
