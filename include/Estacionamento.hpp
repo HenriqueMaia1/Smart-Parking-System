@@ -24,7 +24,7 @@ private:
     std::vector<Tarifa> tarifas;
 
 public:
-    Estacionamento(int vagas, int pisos, int toleranciaMinutos, int vagasDeficiente, int vagasPadrao);
+    Estacionamento(int vagas, int pisos, int toleranciaMinutos, int vagasDeficiente, int vagasPadrao, int vagasIdoso);
 
     ~Estacionamento() = default;
 
