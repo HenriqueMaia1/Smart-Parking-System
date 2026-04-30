@@ -11,7 +11,7 @@
 ## Descrição do Problema
 O projeto consiste no desenvolvimento de um sistema de estacionamento inteligente, com foco na automação do controle de vagas, alocação de veículos e cobrança. O problema central está na ineficiência de processos manuais ou parcialmente automatizados em estacionamentos, que podem gerar erros no controle de ocupação, uso inadequado das vagas e dificuldades na gestão operacional.
 
-A proposta busca estruturar um sistema capaz de registrar e acompanhar, em tempo real, o estado do estacionamento, permitindo maior precisão no gerenciamento e melhor utilização dos recursos disponíveis.
+A proposta busca estruturar um sistema capaz de possibilitar o registro e o acompanhamento, em tempo real, do estado do estacionamento, permitindo maior precisão no gerenciamento e melhor utilização dos recursos disponíveis.
 
 ## Objetivos
 - Organizar o cadastro e gerenciamento do estacionamento.
@@ -23,5 +23,3 @@ A proposta busca estruturar um sistema capaz de registrar e acompanhar, em tempo
 
 ## Motivação
 A escolha do tema se justifica pela sua aplicabilidade prática e pela possibilidade de trabalhar conceitos fundamentais da computação em um cenário realista. Sistemas de estacionamento envolvem controle de estado, regras de negócio e organização de dados, o que os torna adequados para consolidar conhecimentos de programação.
-
-Além disso, o projeto permite explorar princípios importantes como modularização, separação de responsabilidades e modelagem de sistemas, contribuindo diretamente para o desenvolvimento das habilidades necessárias na área de Ciência da Computação.
