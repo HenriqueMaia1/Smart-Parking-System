@@ -47,8 +47,11 @@
       "Placa",
       "modelo",
       "Tipo de Veiculo",
-      "Necessita Vaga Especial",
+      "Tipo Vaga",
+      "Vaga Atual",
+      "Ticket Próprio",
       "Se alocar a uma vaga durante a permanencia",
+      "Ser Associado a um Ticket",
       "Disponibilizar seus dados",
       "Ser identificado nas consultas por placa"
     ],
