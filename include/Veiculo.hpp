@@ -34,7 +34,6 @@ public:
 
     // Métodos principais
     void alocarVaga(Vaga* vaga);
-    void liberarVaga();
     
     void associarTicket(TicketEstacionamento* ticket);
     // Associa um ticket de estacionamento ao veículo,
