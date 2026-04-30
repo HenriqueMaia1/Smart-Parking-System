@@ -1,10 +1,9 @@
-#ifndef VAGA_H
-#define VAGA_H
+#ifndef VAGA_HPP
+#define VAGA_HPP
 
 #include <iostream>
 #include <string>
-#include "Estacionamento.h"
-#include "Veiculo.h"
+#include "Veiculo.hpp"
 
 enum class EstadoVaga {
     LIVRE,
@@ -22,24 +21,24 @@ class Vaga {
     private:
         TipoVaga tipo; //Padrao, deficiente
         TipoVeiculo tipoVeiculo; //Caminhao, carro, moto
-        Veiculo veiculo; //Veiculo que ocupa a vaga
+        Veiculo* veiculo; //Veiculo que ocupa a vaga
         EstadoVaga estado; //Livre, ocupada
     
     public:
         //Construtor
-        Vaga(tipoVaga _tipo, tipoVeiculo _veiculo, 
-        EstadoVaga _estado, std::string localizacao);
+        Vaga(TipoVaga _tipo, TipoVeiculo _tipoVeiculo, 
+        EstadoVaga _estado);
 
         //Getters
-        TipoVaga getTipoVaga();
-        TipoVeiculo getTipoVeiculo();
-        Veiculo getVeiculo();
-        EstadoVaga getEstadoVaga();
-        bool temVeiculo();
+        TipoVaga getTipoVaga() const;
+        TipoVeiculo getTipoVeiculo() const;
+        Veiculo* getVeiculo() const;
+        EstadoVaga getEstadoVaga() const;
+        bool temVeiculo() const;
         
         //Setters
-        void setEstadoVaga();
-        void setVeiculo();
+        void setEstadoVaga(EstadoVaga novoEstado);
+        void setVeiculo(Veiculo* veiculoVaga);
         
 
         //Responsabilidades
@@ -49,4 +48,4 @@ class Vaga {
     
 };
 
-#endif VAGA_H
+#endif
