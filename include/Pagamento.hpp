@@ -10,8 +10,8 @@ private:
 
     TicketEstacionamento* ticket;
     Tarifa* tarifa;
-    double valorTotal;
-    bool pago;
+    double valorTotal = 0.0;
+    bool pago = false;
 
 public:
 
@@ -21,7 +21,7 @@ public:
 
     double valorAteAgora();
 
-    bool isPago();
+    bool isPago() const;
 };
 
 #endif
