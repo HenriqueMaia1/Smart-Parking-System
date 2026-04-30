@@ -1,21 +1,10 @@
 #ifndef VAGA_HPP
 #define VAGA_HPP
 
-#include <iostream>
 #include <string>
-#include "Veiculo.hpp"
+#include "Tipos.hpp"
 
-enum class EstadoVaga {
-    LIVRE,
-    OCUPADA,
-    RESERVADA
-};
-
-enum class TipoVaga{
-    PADRAO,
-    DEFICIENTE,
-    IDOSO
-};
+class Veiculo;
 
 class Vaga {
     private:

@@ -3,15 +3,10 @@
 
 #include <string>
 #include <iostream>
-#include "Vaga.hpp"
-#include "TicketEstacionamento.hpp"
+#include "Tipos.hpp"
 
-
-enum TipoVeiculo {
-    CARRO,
-    MOTO,
-    CAMINHAO
-};
+class Vaga;
+class TicketEstacionamento;
 
 class Veiculo {
 private:

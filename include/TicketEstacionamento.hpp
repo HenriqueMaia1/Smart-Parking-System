@@ -1,8 +1,10 @@
-#ifndef TICKET_ESTACIONAMENTO_H
-#define TICKET_ESTACIONAMENTO_H
+#ifndef TICKET_ESTACIONAMENTO_HPP
+#define TICKET_ESTACIONAMENTO_HPP
 
 #include <string>
-#include <Veiculo.h>
+
+class Veiculo;
+class Vaga;
 
 class TicketEstacionamento {
     private:
@@ -17,14 +19,14 @@ class TicketEstacionamento {
         TicketEstacionamento(std::string horarioEntrada, Veiculo* veiculo, Vaga* vaga);
 
         //Getters
-        std::string getHorarioEntrada();
-        std::string getHorarioSaida;
-        bool isAtivo();
-        Veiculo* getVeiculo();
-        Vaga* getVaga();
+        std::string getHorarioEntrada() const;
+        std::string getHorarioSaida() const;
+        bool isAtivo() const;
+        Veiculo* getVeiculo() const;
+        Vaga* getVaga() const;
 
         void encerrarPermanencia();
-        long calcularTempoPermanencia(); //Em Segundos
+        long calcularTempoPermanencia() const; //Em Segundos
 };
 
 #endif
