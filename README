@@ -1,4 +1,4 @@
-# Projeto: Sistema de Estacionamento Autônomo - PDS 2 - UFMG
+# Projeto: Sistema de Estacionamento Inteligente - PDS 2 - UFMG
 
 ## Integrantes  
 - Andre Godoy Vilhena
@@ -9,12 +9,12 @@
 
 
 ## Descrição do Problema
-O projeto consiste no desenvolvimento de um sistema de estacionamento autônomo, com foco na automação do controle de vagas, alocação de veículos e cobrança. O problema central está na ineficiência de processos manuais ou parcialmente automatizados em estacionamentos, que podem gerar erros no controle de ocupação, uso inadequado das vagas e dificuldades na gestão operacional.
+O projeto consiste no desenvolvimento de um sistema de estacionamento inteligente, com foco na automação do controle de vagas, alocação de veículos e cobrança. O problema central está na ineficiência de processos manuais ou parcialmente automatizados em estacionamentos, que podem gerar erros no controle de ocupação, uso inadequado das vagas e dificuldades na gestão operacional.
 
 A proposta busca estruturar um sistema capaz de registrar e acompanhar, em tempo real, o estado do estacionamento, permitindo maior precisão no gerenciamento e melhor utilização dos recursos disponíveis.
 
 ## Objetivos
-- Automatizar o cadastro e gerenciamento do estacionamento.
+- Organizar o cadastro e gerenciamento do estacionamento.
 - Implementar lógica de alocação de veículos conforme tipo e restrições.
 - Calcular automaticamente o valor a ser pago com base no tempo de permanência e regras definidas.
 - Controlar o fluxo de entrada e saída de veículos.
