@@ -3,6 +3,7 @@
 
 #include "Vaga.hpp"
 #include "Tarifa.hpp"
+#include "Veiculo.hpp"
 
 class Relatorio;
 
@@ -17,6 +18,7 @@ private:
     int toleranciaMinutos;
     int vagasDeficiente;
     int vagasPadrao;
+    int vagasIdoso;
 
     std::vector<Vaga> vagas;
     std::vector<Tarifa> tarifas;
@@ -31,12 +33,14 @@ public:
     int getTolerancia() const;
     int getVagasDeficiente() const;
     int getVagasPadrao() const;
+    int getVagasIdoso() const;
 
     void setTotalVagas(int vagas);
     void setPisos(int pisos);
     void setTolerancia(int toleranciaMinutos);
     void setVagasDeficiente(int vagasDeficiente);
     void setVagasPadrao(int vagasPadrao);
+    void setVagasIdoso(int vagasIdoso);
 
     void adicionarTarifa(const Tarifa& tarifa);
 
