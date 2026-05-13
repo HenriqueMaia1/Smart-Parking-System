@@ -86,4 +86,4 @@ public:
     bool placaCorresponde(const std::string& placaConsulta) const;
 };
 
-#endif // VEICULO_HPP
+#endif
