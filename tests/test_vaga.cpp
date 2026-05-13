@@ -51,4 +51,7 @@ TEST_CASE("Verifica tentativas invalidas de interacoes") {
     v.setVeiculo(nullptr);
     CHECK(v.getVeiculo() == nullptr);
     CHECK(v.temVeiculo() == false);
+    CHECK_THROWS(v.liberarVaga()); 
+    v.atualizarEstado(EstadoVaga::OCUPADA);
+    CHECK(v.getEstadoVaga() == EstadoVaga::OCUPADA);
 }
