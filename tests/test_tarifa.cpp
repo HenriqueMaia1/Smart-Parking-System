@@ -6,6 +6,7 @@ TEST_CASE("Construtor inicializa os valores corretamente") {
     Tarifa t(TipoVeiculo::CARRO, 12.50);
 
     CHECK(t.getValorPorHora() == 12.50);
+    CHECK_THROWS(Tarifa t(TipoVeiculo::CARRO, -10.0));
 }
 
 TEST_CASE("Alterar tarifa modifica o valor por hora") {
