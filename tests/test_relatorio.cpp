@@ -7,7 +7,7 @@ TEST_CASE("Construtor inicializa relatorio corretamente")
 {
     Estacionamento estacionamento(100, 3, 15, 10, 80, 10);
 
-    CHECK_NOTHROW(Relatorio(&estacionamento));
+    CHECK_NOTHROW(Relatorio{&estacionamento});
 }
 
 TEST_CASE("Construtor da erro caso receba um estacionamento nulo")
