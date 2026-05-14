@@ -172,7 +172,7 @@ TEST_CASE("Fluxo completo de ocupacao e liberacao")
     Vaga vaga1(TipoVaga::PADRAO, TipoVeiculo::CARRO, EstadoVaga::LIVRE);
     Vaga vaga2(TipoVaga::PADRAO, TipoVeiculo::CARRO, EstadoVaga::LIVRE);
 
-    Veiculo veiculo;Veiculo veiculo(
+    Veiculo veiculo(
         "ABC1D23",     
         "Civic",       
         TipoVeiculo::CARRO,
