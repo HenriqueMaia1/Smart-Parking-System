@@ -19,7 +19,7 @@ TEST_CASE("Setters alteram corretamente os atributos")
 
     est.setTotalVagas(200);
     est.setPisos(5);
-    est.setTolerancia(20);
+    est.setTolerancia(20);  
     est.setVagasDeficiente(15);
     est.setVagasPadrao(160);
     est.setVagasIdoso(25);
@@ -46,7 +46,7 @@ TEST_CASE("Adicionar vaga aumenta quantidade de vagas cadastradas")
 {
     Estacionamento est(100, 3, 15, 10, 80, 10);
 
-    Vaga vaga;
+    Vaga vaga(TipoVaga::PADRAO, TipoVeiculo::CARRO, EstadoVaga::LIVRE);;
 
     est.adicionarVaga(vaga);
 
@@ -57,7 +57,7 @@ TEST_CASE("Adicionar tarifa aumenta quantidade de tarifas cadastradas")
 {
     Estacionamento est(100, 3, 15, 10, 80, 10);
 
-    Tarifa tarifa;
+    Tarifa tarifa(TipoVeiculo::CARRO, 12.50);
 
     est.adicionarTarifa(tarifa);
 
@@ -80,7 +80,7 @@ TEST_CASE("GetVaga retorna vaga existente")
 {
     Estacionamento est(10, 1, 15, 1, 8, 1);
 
-    Vaga vaga;
+    Vaga vaga(TipoVaga::PADRAO, TipoVeiculo::CARRO, EstadoVaga::LIVRE);;
 
     est.adicionarVaga(vaga);
 
@@ -98,8 +98,14 @@ TEST_CASE("Ocupar vaga reduz vagas livres")
 {
     Estacionamento est(10, 1, 15, 1, 8, 1);
 
-    Vaga vaga;
-    Veiculo veiculo;
+    Vaga vaga(TipoVaga::PADRAO, TipoVeiculo::CARRO, EstadoVaga::LIVRE);
+    
+    Veiculo veiculo(
+        "ABC1D23",     
+        "Civic",       
+        TipoVeiculo::CARRO,
+        TipoVaga::PADRAO
+    );
 
     est.adicionarVaga(vaga);
 
@@ -116,8 +122,14 @@ TEST_CASE("Liberar vaga aumenta vagas livres")
 {
     Estacionamento est(10, 1, 15, 1, 8, 1);
 
-    Vaga vaga;
-    Veiculo veiculo;
+    Vaga vaga(TipoVaga::PADRAO, TipoVeiculo::CARRO, EstadoVaga::LIVRE);;
+    
+    Veiculo veiculo(
+        "ABC1D23",     
+        "Civic",       
+        TipoVeiculo::CARRO,
+        TipoVaga::PADRAO
+    );
 
     est.adicionarVaga(vaga);
 
@@ -136,7 +148,12 @@ TEST_CASE("Ocupar vaga invalida gera erro")
 {
     Estacionamento est(10, 1, 15, 1, 8, 1);
 
-    Veiculo veiculo;
+    Veiculo veiculo(
+        "ABC1D23",     
+        "Civic",       
+        TipoVeiculo::CARRO,
+        TipoVaga::PADRAO
+    );
 
     CHECK_THROWS(est.ocuparVaga(100, veiculo));
 }
@@ -152,11 +169,15 @@ TEST_CASE("Fluxo completo de ocupacao e liberacao")
 {
     Estacionamento est(5, 1, 15, 1, 3, 1);
 
-    Vaga vaga1;
-    Vaga vaga2;
+    Vaga vaga1(TipoVaga::PADRAO, TipoVeiculo::CARRO, EstadoVaga::LIVRE);
+    Vaga vaga2(TipoVaga::PADRAO, TipoVeiculo::CARRO, EstadoVaga::LIVRE);
 
-    Veiculo veiculo;
-
+    Veiculo veiculo;Veiculo veiculo(
+        "ABC1D23",     
+        "Civic",       
+        TipoVeiculo::CARRO,
+        TipoVaga::PADRAO
+    );
     est.adicionarVaga(vaga1);
     est.adicionarVaga(vaga2);
 
