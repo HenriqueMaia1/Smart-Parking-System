@@ -22,6 +22,12 @@ public:
     Tarifa(TipoVeiculo tipoVeiculo, double valorPorHora);
 
     /**
+     * @brief Retorna o tipo de veículo desta tarifa.
+     * @return TipoVeiculo associado à tarifa.
+     */
+    TipoVeiculo getTipoVeiculo() const;
+
+    /**
      * @brief Atualiza o valor por hora desta tarifa.
      * @param novoValor Novo valor por hora em reais.
      */

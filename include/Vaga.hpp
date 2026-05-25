@@ -17,7 +17,7 @@ class Vaga {
 private:
     TipoVaga tipo;        ///< Categoria da vaga (padrão, deficiente ou idoso).
     TipoVeiculo tipoVeiculo; ///< Tipo de veículo compatível com esta vaga.
-    Veiculo* veiculo;     ///< Ponteiro para o veículo que ocupa a vaga; @c nullptr se livre.
+    const Veiculo* veiculo;     ///< Ponteiro para o veículo que ocupa a vaga; @c nullptr se livre.
     EstadoVaga estado;    ///< Estado atual da vaga.
 
 public:
@@ -36,7 +36,7 @@ public:
     TipoVeiculo getTipoVeiculo() const;
 
     /** @brief Retorna o ponteiro para o veículo alocado; @c nullptr se a vaga estiver livre. */
-    Veiculo* getVeiculo() const;
+    const Veiculo* getVeiculo() const;
 
     /** @brief Retorna o estado atual da vaga. */
     EstadoVaga getEstadoVaga() const;
@@ -57,7 +57,7 @@ public:
      * @brief Associa um veículo à vaga.
      * @param veiculoVaga Ponteiro para o veículo a ser alocado; passe @c nullptr para liberar.
      */
-    void setVeiculo(Veiculo* veiculoVaga);
+    void setVeiculo(const Veiculo* veiculoVaga);
 
     /**
      * @brief Tenta reservar a vaga.

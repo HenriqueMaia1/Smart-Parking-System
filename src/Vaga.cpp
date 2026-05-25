@@ -11,7 +11,7 @@ TipoVeiculo Vaga::getTipoVeiculo() const{
     return this->tipoVeiculo;
 }
 
-Veiculo* Vaga::getVeiculo() const{
+const Veiculo* Vaga::getVeiculo() const{
     return this->veiculo;
 }
 
@@ -30,7 +30,7 @@ void Vaga::setEstadoVaga(EstadoVaga novoEstado){
     this->estado = novoEstado;
 }
 
-void Vaga::setVeiculo(Veiculo* veiculoVaga){
+void Vaga::setVeiculo(const Veiculo* veiculoVaga){
     this->veiculo = veiculoVaga;
 }
 
