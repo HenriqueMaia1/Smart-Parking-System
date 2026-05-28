@@ -24,11 +24,10 @@ private:
 public:
     /**
      * @brief Constrói um ticket de estacionamento na entrada do veículo.
-     * @param horarioEntrada String com o horário de entrada.
      * @param veiculo        Ponteiro para o veículo que está entrando.
      * @param vaga           Ponteiro para a vaga alocada ao veículo.
      */
-    TicketEstacionamento(std::string horarioEntrada, Veiculo* veiculo, Vaga* vaga);
+    TicketEstacionamento(Veiculo* veiculo, Vaga* vaga);
 
     /** @brief Retorna o horário de entrada registrado no ticket. */
     std::string getHorarioEntrada() const;
