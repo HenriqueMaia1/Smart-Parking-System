@@ -11,7 +11,7 @@
 
 // ====================== CONSTRUTOR ======================
 
-Estacionamento::Estacionamento(int vagas,int pisos,int toleranciaMinutos,int vagasDeficiente,int vagasPadrao,int vagasIdoso)
+Estacionamento::Estacionamento(int vagas, int pisos, int toleranciaMinutos, int vagasDeficiente, int vagasPadrao, int vagasIdoso)
 {
     this->totalVagas = vagas;
     this->pisos = pisos;
@@ -87,21 +87,21 @@ void Estacionamento::setVagasIdoso(int vagasIdoso)
 
 // ====================== TARIFAS ======================
 
-void Estacionamento::adicionarTarifa(const Tarifa& tarifa)
+void Estacionamento::adicionarTarifa(const Tarifa &tarifa)
 {
     tarifas.push_back(tarifa);
 }
 
-const std::vector<Tarifa>& Estacionamento::getListaTarifas() const
+const std::vector<Tarifa> &Estacionamento::getListaTarifas() const
 {
     return tarifas;
 }
 
-const Tarifa& Estacionamento::getTarifaPorTipo(int tipoVeiculo) const
+const Tarifa &Estacionamento::getTarifaPorTipo(int tipoVeiculo) const
 {
-    for (const auto& tarifa : tarifas)
+    for (const auto &tarifa : tarifas)
     {
-        if (static_cast<int>(tarifa.getTipoVeiculo()) == tipoVeiculo)//Usei cast pra nao dar warning
+        if (static_cast<int>(tarifa.getTipoVeiculo()) == tipoVeiculo) // Usei cast pra nao dar warning
         {
             return tarifa;
         }
@@ -112,7 +112,7 @@ const Tarifa& Estacionamento::getTarifaPorTipo(int tipoVeiculo) const
 
 // ====================== VAGAS ======================
 
-void Estacionamento::adicionarVaga(const Vaga& vaga)
+void Estacionamento::adicionarVaga(const Vaga &vaga)
 {
     vagas.push_back(vaga);
 }
@@ -121,7 +121,7 @@ int Estacionamento::consultarVagasLivres() const
 {
     int livres = 0;
 
-    for (const auto& vaga : vagas)
+    for (const auto &vaga : vagas)
     {
         if (vaga.getEstadoVaga() == EstadoVaga::LIVRE)
         {
@@ -136,7 +136,7 @@ int Estacionamento::consultarVagasOcupadas() const
 {
     int ocupadas = 0;
 
-    for (const auto& vaga : vagas)
+    for (const auto &vaga : vagas)
     {
         if (vaga.getEstadoVaga() == EstadoVaga::OCUPADA)
         {
@@ -147,14 +147,14 @@ int Estacionamento::consultarVagasOcupadas() const
     return ocupadas;
 }
 
-const std::vector<Vaga>& Estacionamento::getListaVagas() const
+const std::vector<Vaga> &Estacionamento::getListaVagas() const
 {
     return vagas;
 }
 
-const Vaga& Estacionamento::getVaga(int indice) const
+const Vaga &Estacionamento::getVaga(int indice) const
 {
-    if (indice < 0 || indice >= static_cast<int>(vagas.size()))//Usei cast pra nao dar warning
+    if (indice < 0 || indice >= static_cast<int>(vagas.size())) // Usei cast pra nao dar warning
     {
         throw std::out_of_range("Indice de vaga invalido.");
     }
@@ -172,16 +172,16 @@ void Estacionamento::atualizarCadastro(int novosPisos, int novaTolerancia)
 
 // ====================== RELATÓRIOS ======================
 
-void Estacionamento::fornecerDadosRelatorio(Relatorio& relatorio)
+void Estacionamento::fornecerDadosRelatorio(Relatorio &relatorio)
 {
-    //NECESSITA DE RELATORIO.CPP PRONTO <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<---------------------------------------
+    relatorio.gerarRelatorioAdministrador();
 }
 
 // ====================== CONTROLE DE VAGAS ======================
 
-void Estacionamento::ocuparVaga(int indice, const Veiculo& veiculo)
+void Estacionamento::ocuparVaga(int indice, const Veiculo &veiculo)
 {
-    if (indice < 0 || indice >= static_cast<int>(vagas.size()))//Usei cast pra nao dar warning
+    if (indice < 0 || indice >= static_cast<int>(vagas.size())) // Usei cast pra nao dar warning
     {
         throw std::out_of_range("Indice de vaga invalido.");
     }
@@ -197,7 +197,7 @@ void Estacionamento::ocuparVaga(int indice, const Veiculo& veiculo)
 
 void Estacionamento::liberarVaga(int indice)
 {
-    if (indice < 0 || indice >= static_cast<int>(vagas.size()))//Usei cast pra nao dar warning
+    if (indice < 0 || indice >= static_cast<int>(vagas.size())) // Usei cast pra nao dar warning
     {
         throw std::out_of_range("Indice de vaga invalido.");
     }
