@@ -5,17 +5,20 @@ Pagamento::Pagamento(TicketEstacionamento *ticket, Tarifa *tarifa) : ticket(tick
 {
     if (ticket == nullptr)
     {
-        throw std::invalid_argument("Erro: O ponteiro para ticket é nullptr.");
+        throw std::invalid_argument("Erro: O ponteiro para ticket e nullptr.");
     }
     if (tarifa == nullptr)
     {
-        throw std::invalid_argument("Erro: O ponteiro para tarifa é nullptr.");
+        throw std::invalid_argument("Erro: O ponteiro para tarifa e nullptr.");
     }
 }
 
 double Pagamento::calcularValorTotal()
 {
-    if(this->pago){
+    if (this->pago)
+    {
+        throw std::logic_error("Erro: Este ticket ja foi pago.");
+
         return this->valorTotal;
     }
 
@@ -25,6 +28,11 @@ double Pagamento::calcularValorTotal()
     }
 
     long tempoSegundos = ticket->calcularTempoPermanencia();
+
+    if (tempoSegundos < 0)
+    {
+        throw std::domain_error("Erro: O tempo de permanencia nao pode ser negativo.");
+    }
     double horas = tempoSegundos / 3600.0;
 
     this->valorTotal = horas * tarifa->getValorPorHora();
@@ -36,6 +44,11 @@ double Pagamento::calcularValorTotal()
 double Pagamento::valorAteAgora()
 {
     long tempoSegundos = ticket->calcularTempoPermanencia();
+    if (tempoSegundos < 0)
+    {
+        throw std::domain_error("Erro: O tempo de permanencia nao pode ser negativo.");
+    }
+
     double horas = tempoSegundos / 3600.0;
 
     double valor = horas * tarifa->getValorPorHora();

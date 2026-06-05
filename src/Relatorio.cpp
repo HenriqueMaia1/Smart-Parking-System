@@ -99,7 +99,7 @@ void Relatorio::calcularPorcentagemOcupacaoPorTipo() const
 
     const std::vector<Vaga> &vagas = estacionamento->getListaVagas();
 
-    for (int i = 0; i < vagas.size(); i++)
+    for (size_t i = 0; i < vagas.size(); i++)
     {
         TipoVeiculo tipo = vagas[i].getTipoVeiculo();
         bool ocupada = (vagas[i].getEstadoVaga() == EstadoVaga::OCUPADA);
