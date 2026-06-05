@@ -13,6 +13,31 @@
 
 Estacionamento::Estacionamento(int vagas, int pisos, int toleranciaMinutos, int vagasDeficiente, int vagasPadrao, int vagasIdoso)
 {
+    if (vagas <= 0)
+    {
+        throw std::invalid_argument("Total de vagas deve ser maior que zero.");
+    }
+
+    if (pisos <= 0)
+    {
+        throw std::invalid_argument("Quantidade de pisos deve ser maior que zero.");
+    }
+
+    if (toleranciaMinutos < 0)
+    {
+        throw std::invalid_argument("Tolerancia nao pode ser negativa.");
+    }
+
+    if (vagasDeficiente < 0 || vagasPadrao < 0 || vagasIdoso < 0)
+    {
+        throw std::invalid_argument("Quantidade de vagas nao pode ser negativa.");
+    }
+
+    if (vagasDeficiente + vagasPadrao + vagasIdoso != vagas)
+    {
+        throw std::invalid_argument(
+            "A soma das vagas por categoria deve ser igual ao total de vagas.");
+    }
     this->totalVagas = vagas;
     this->pisos = pisos;
     this->toleranciaMinutos = toleranciaMinutos;
@@ -57,31 +82,55 @@ int Estacionamento::getVagasIdoso() const
 
 void Estacionamento::setTotalVagas(int vagas)
 {
+    if (vagas <= 0)
+    {
+        throw std::invalid_argument("Total de vagas invalido.");
+    }
     totalVagas = vagas;
 }
 
 void Estacionamento::setPisos(int pisos)
 {
+    if (pisos <= 0)
+    {
+        throw std::invalid_argument("Quantidade de pisos invalida.");
+    }
     this->pisos = pisos;
 }
 
 void Estacionamento::setTolerancia(int toleranciaMinutos)
 {
+    if (toleranciaMinutos < 0)
+    {
+        throw std::invalid_argument("Tolerancia invalida.");
+    }
     this->toleranciaMinutos = toleranciaMinutos;
 }
 
 void Estacionamento::setVagasDeficiente(int vagasDeficiente)
 {
+    if (vagasDeficiente < 0)
+    {
+        throw std::invalid_argument("Quantidade de vagas invalida.");
+    }
     this->vagasDeficiente = vagasDeficiente;
 }
 
 void Estacionamento::setVagasPadrao(int vagasPadrao)
 {
+    if (vagasPadrao < 0)
+    {
+        throw std::invalid_argument("Quantidade de vagas invalida.");
+    }
     this->vagasPadrao = vagasPadrao;
 }
 
 void Estacionamento::setVagasIdoso(int vagasIdoso)
 {
+    if (vagasIdoso < 0)
+    {
+        throw std::invalid_argument("Quantidade de vagas invalida.");
+    }
     this->vagasIdoso = vagasIdoso;
 }
 
@@ -113,7 +162,13 @@ const Tarifa &Estacionamento::getTarifaPorTipo(int tipoVeiculo) const
 // ====================== VAGAS ======================
 
 void Estacionamento::adicionarVaga(const Vaga &vaga)
+
 {
+    if (vagas.size() >= static_cast<size_t>(totalVagas))
+    {
+        throw std::runtime_error(
+            "Nao e possivel adicionar mais vagas. Capacidade maxima atingida.");
+    }
     vagas.push_back(vaga);
 }
 
@@ -166,6 +221,15 @@ const Vaga &Estacionamento::getVaga(int indice) const
 
 void Estacionamento::atualizarCadastro(int novosPisos, int novaTolerancia)
 {
+    if (novosPisos <= 0)
+    {
+        throw std::invalid_argument("Quantidade de pisos invalida.");
+    }
+
+    if (novaTolerancia < 0)
+    {
+        throw std::invalid_argument("Tolerancia invalida.");
+    }
     pisos = novosPisos;
     toleranciaMinutos = novaTolerancia;
 }
@@ -200,6 +264,11 @@ void Estacionamento::liberarVaga(int indice)
     if (indice < 0 || indice >= static_cast<int>(vagas.size())) // Usei cast pra nao dar warning
     {
         throw std::out_of_range("Indice de vaga invalido.");
+    }
+
+    if (vagas[indice].getEstadoVaga() == EstadoVaga::LIVRE)
+    {
+        throw std::runtime_error("A vaga ja esta livre.");
     }
 
     vagas[indice].setVeiculo(nullptr);
