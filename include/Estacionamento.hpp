@@ -89,22 +89,14 @@ public:
     void setTolerancia(int toleranciaMinutos);
 
     /**
-     * @brief Define o número de vagas para deficientes.
-     * @param vagasDeficiente Novo número de vagas para deficientes.
+     * @brief SOLUÇÃO: Configura e valida a distribuição de vagas por categoria de uma só vez.
+     * Substitui os antigos setters individuais para garantir a consistência com o total de vagas.
+     * @param vagasDeficiente Nova quantidade de vagas para deficientes.
+     * @param vagasPadrao Nova quantidade de vagas padrão.
+     * @param vagasIdoso Nova quantidade de vagas para idosos.
+     * @throws std::invalid_argument Se algum valor for negativo ou se a soma diferir do totalVagas atual.
      */
-    void setVagasDeficiente(int vagasDeficiente);
-
-    /**
-     * @brief Define o número de vagas padrão.
-     * @param vagasPadrao Novo número de vagas padrão.
-     */
-    void setVagasPadrao(int vagasPadrao);
-
-    /**
-     * @brief Define o número de vagas para idosos.
-     * @param vagasIdoso Novo número de vagas para idosos.
-     */
-    void setVagasIdoso(int vagasIdoso);
+    void configurarVagasPorCategoria(int vagasDeficiente, int vagasPadrao, int vagasIdoso);
 
     /**
      * @brief Adiciona uma tarifa à lista de tarifas do estacionamento.

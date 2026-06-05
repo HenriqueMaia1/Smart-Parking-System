@@ -13,23 +13,33 @@ TEST_CASE("Construtor inicializa corretamente os atributos do estacionamento")
     CHECK(est.getVagasIdoso() == 10);
 }
 
-TEST_CASE("Setters alteram corretamente os atributos")
+TEST_CASE("Setters e configuracao de categorias alteram corretamente os atributos")
 {
     Estacionamento est(100, 3, 15, 10, 80, 10);
 
-    est.setTotalVagas(200);
+    
+    est.setTotalVagas(200); 
     est.setPisos(5);
     est.setTolerancia(20);  
-    est.setVagasDeficiente(15);
-    est.setVagasPadrao(160);
-    est.setVagasIdoso(25);
 
+    
+    est.configurarVagasPorCategoria(15, 160, 25);
+
+    
     CHECK(est.getTotalVagas() == 200);
     CHECK(est.getPisos() == 5);
     CHECK(est.getTolerancia() == 20);
     CHECK(est.getVagasDeficiente() == 15);
     CHECK(est.getVagasPadrao() == 160);
     CHECK(est.getVagasIdoso() == 25);
+}
+
+TEST_CASE("configurarVagasPorCategoria deve lancar excecao se a soma nao bater")
+{
+    Estacionamento est(100, 3, 15, 10, 80, 10);
+
+    // Tentar colocar uma soma de 90 vagas quando o total cadastrado exige 100 deve falhar
+    CHECK_THROWS_AS(est.configurarVagasPorCategoria(10, 70, 10), std::invalid_argument);
 }
 
 TEST_CASE("Atualizar cadastro modifica pisos e tolerancia")

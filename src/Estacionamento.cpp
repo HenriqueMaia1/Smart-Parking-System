@@ -107,30 +107,20 @@ void Estacionamento::setTolerancia(int toleranciaMinutos)
     this->toleranciaMinutos = toleranciaMinutos;
 }
 
-void Estacionamento::setVagasDeficiente(int vagasDeficiente)
+void Estacionamento::configurarVagasPorCategoria(int vagasDeficiente, int vagasPadrao, int vagasIdoso)
 {
-    if (vagasDeficiente < 0)
+    if (vagasDeficiente < 0 || vagasPadrao < 0 || vagasIdoso < 0)
     {
-        throw std::invalid_argument("Quantidade de vagas invalida.");
+        throw std::invalid_argument("Quantidade de vagas nao pode ser negativa.");
     }
+
+    if (vagasDeficiente + vagasPadrao + vagasIdoso != this->totalVagas)
+    {
+        throw std::invalid_argument("A soma das categorias nao bate com o total de vagas atual.");
+    }
+
     this->vagasDeficiente = vagasDeficiente;
-}
-
-void Estacionamento::setVagasPadrao(int vagasPadrao)
-{
-    if (vagasPadrao < 0)
-    {
-        throw std::invalid_argument("Quantidade de vagas invalida.");
-    }
     this->vagasPadrao = vagasPadrao;
-}
-
-void Estacionamento::setVagasIdoso(int vagasIdoso)
-{
-    if (vagasIdoso < 0)
-    {
-        throw std::invalid_argument("Quantidade de vagas invalida.");
-    }
     this->vagasIdoso = vagasIdoso;
 }
 
