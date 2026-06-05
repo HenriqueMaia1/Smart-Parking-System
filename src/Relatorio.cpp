@@ -1,7 +1,14 @@
 #include "Relatorio.hpp"
 #include <iomanip>
+#include <stdexcept>
 
-Relatorio::Relatorio(Estacionamento *estacionamento) : estacionamento(estacionamento) {}
+Relatorio::Relatorio(Estacionamento *estacionamento) : estacionamento(estacionamento)
+{
+    if (estacionamento == nullptr)
+    {
+        throw std::invalid_argument("Erro: O ponteiro para estacionamento é nullptr");
+    }
+}
 
 void Relatorio::gerarListaDeVagas() const
 {
@@ -9,7 +16,7 @@ void Relatorio::gerarListaDeVagas() const
 
     const std::vector<Vaga> &vagas = estacionamento->getListaVagas();
 
-    for (int i = 0; i < vagas.size(); i++)
+    for (size_t i = 0; i < vagas.size(); i++)
     {
         std::string tipo;
 
@@ -54,7 +61,7 @@ void Relatorio::gerarListaDeVagasVazias() const
     const std::vector<Vaga> &vagas = estacionamento->getListaVagas();
     bool vagaLivreEncontrada = false;
 
-    for (int i = 0; i < vagas.size(); i++)
+    for (size_t i = 0; i < vagas.size(); i++)
     {
         if (vagas[i].getEstadoVaga() == EstadoVaga::LIVRE)
         {

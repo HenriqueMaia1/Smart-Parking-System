@@ -1,9 +1,23 @@
 #include "Pagamento.hpp"
+#include <stdexcept>
 
-Pagamento::Pagamento(TicketEstacionamento *ticket, Tarifa *tarifa) : ticket(ticket), tarifa(tarifa), valorTotal(0.0), pago(false) {}
+Pagamento::Pagamento(TicketEstacionamento *ticket, Tarifa *tarifa) : ticket(ticket), tarifa(tarifa), valorTotal(0.0), pago(false)
+{
+    if (ticket == nullptr)
+    {
+        throw std::invalid_argument("Erro: O ponteiro para ticket é nullptr.");
+    }
+    if (tarifa == nullptr)
+    {
+        throw std::invalid_argument("Erro: O ponteiro para tarifa é nullptr.");
+    }
+}
 
 double Pagamento::calcularValorTotal()
 {
+    if(this->pago){
+        return this->valorTotal;
+    }
 
     if (ticket->isAtivo())
     {
