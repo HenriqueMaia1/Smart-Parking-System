@@ -1,7 +1,8 @@
 #include "Vaga.hpp"
+#include <stdexcept>
 
-Vaga::Vaga(TipoVaga _tipo, TipoVeiculo _tipoVeiculo, EstadoVaga _estado): 
-tipo(_tipo), tipoVeiculo(_tipoVeiculo), estado(_estado), veiculo(nullptr){}
+Vaga::Vaga(TipoVaga _tipo, TipoVeiculo _tipoVeiculo): 
+tipo(_tipo), tipoVeiculo(_tipoVeiculo), estado(EstadoVaga::LIVRE), veiculo(nullptr){}
 
 TipoVaga Vaga::getTipoVaga() const{
     return this->tipo;
@@ -26,43 +27,28 @@ bool Vaga::temVeiculo() const{
     return true;
 }
 
-void Vaga::setEstadoVaga(EstadoVaga novoEstado){
-    this->estado = novoEstado;
-}
-
 void Vaga::setVeiculo(const Veiculo* veiculoVaga){
+    if(veiculoVaga == nullptr){
+        throw std::invalid_argument("Erro: Uma vaga não pode ser associada a um veiculo nulo");
+    }
+    if (this->estado == EstadoVaga::OCUPADA){
+        throw std::logic_error("Erro: Vaga já está ocupada");
+    }
     this->veiculo = veiculoVaga;
+    this->estado = EstadoVaga::OCUPADA;
 }
 
-    /**
-     * @brief Tenta reservar a vaga.
-     * @return @c true se a reserva foi bem-sucedida; @c false se a vaga não estava livre.
-     */
-bool Vaga::reservarVaga(){
-    if(this->estado == EstadoVaga::LIVRE){
-        this->estado = EstadoVaga::RESERVADA;
-        return true;
+void Vaga::reservarVaga(){
+    if(this->estado != EstadoVaga::LIVRE) {
+        throw std::logic_error("Erro: Vaga já está ocupada");
     }
-    return false;
+    this->estado = EstadoVaga::RESERVADA;
 }
 
-    /**
-     * @brief Tenta liberar a vaga, tornando-a disponível novamente.
-     * @return @c true se a liberação foi bem-sucedida; @c false se a vaga já estava livre.
-     */
-bool Vaga::liberarVaga(){
-    if(this->estado!= EstadoVaga::LIVRE){
-        this->estado = EstadoVaga::LIVRE;
-        this->veiculo = nullptr;
-        return true;
+void Vaga::liberarVaga(){
+    if(this->estado== EstadoVaga::LIVRE){
+        throw std::logic_error("Erro: Vaga já está livre");
     }
-    return false;
-}
-
-    /**
-     * @brief Atualiza diretamente o estado da vaga para o valor informado.
-     * @param novoEstado Estado desejado.
-     */
-void Vaga::atualizarEstado(EstadoVaga novoEstado){
-    this->estado = novoEstado;
+    this->estado = EstadoVaga::LIVRE;
+    this->veiculo = nullptr;
 }

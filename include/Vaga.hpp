@@ -25,9 +25,8 @@ public:
      * @brief Constrói uma Vaga com tipo, tipo de veículo e estado iniciais.
      * @param _tipo        Categoria da vaga.
      * @param _tipoVeiculo Tipo de veículo compatível.
-     * @param _estado      Estado inicial da vaga.
      */
-    Vaga(TipoVaga _tipo, TipoVeiculo _tipoVeiculo, EstadoVaga _estado);
+    Vaga(TipoVaga _tipo, TipoVeiculo _tipoVeiculo);
 
     /** @brief Retorna a categoria da vaga. */
     TipoVaga getTipoVaga() const;
@@ -48,34 +47,25 @@ public:
     bool temVeiculo() const;
 
     /**
-     * @brief Define o estado da vaga.
-     * @param novoEstado Novo estado a ser atribuído.
-     */
-    void setEstadoVaga(EstadoVaga novoEstado);
-
-    /**
-     * @brief Associa um veículo à vaga.
-     * @param veiculoVaga Ponteiro para o veículo a ser alocado; passe @c nullptr para liberar.
+     * @brief Associa um veículo à vaga e muda seu estado para ocupada.
+     * @param veiculoVaga Ponteiro para o veículo a ser alocado.
+     * @throw std::invalid_argument se o ponteiro for nulo.
+     * @throw std::logic_error se a vaga já estiver ocupada.
      */
     void setVeiculo(const Veiculo* veiculoVaga);
 
     /**
      * @brief Tenta reservar a vaga.
-     * @return @c true se a reserva foi bem-sucedida; @c false se a vaga não estava livre.
+     * @throw std::logic_error se a vaga não estiver livre.
      */
-    bool reservarVaga();
+    void reservarVaga();
 
     /**
      * @brief Tenta liberar a vaga, tornando-a disponível novamente.
-     * @return @c true se a liberação foi bem-sucedida; @c false se a vaga já estava livre.
+     * @throw std::logic_error se a vaga já estiver livre.
      */
-    bool liberarVaga();
+    void liberarVaga();
 
-    /**
-     * @brief Atualiza diretamente o estado da vaga para o valor informado.
-     * @param novoEstado Estado desejado.
-     */
-    void atualizarEstado(EstadoVaga novoEstado);
 };
 
 #endif
