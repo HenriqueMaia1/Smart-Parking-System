@@ -1,8 +1,8 @@
 #include "Vaga.hpp"
 #include <stdexcept>
 
-Vaga::Vaga(TipoVaga _tipo, TipoVeiculo _tipoVeiculo): 
-tipo(_tipo), tipoVeiculo(_tipoVeiculo), estado(EstadoVaga::LIVRE), veiculo(nullptr){}
+Vaga::Vaga(TipoVaga _tipo, TipoVeiculo _tipoVeiculo, EstadoVaga _estado):
+tipo(_tipo), tipoVeiculo(_tipoVeiculo), estado(_estado), veiculo(nullptr){}
 
 TipoVaga Vaga::getTipoVaga() const{
     return this->tipo;

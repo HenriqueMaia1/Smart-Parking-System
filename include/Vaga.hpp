@@ -26,7 +26,7 @@ public:
      * @param _tipo        Categoria da vaga.
      * @param _tipoVeiculo Tipo de veículo compatível.
      */
-    Vaga(TipoVaga _tipo, TipoVeiculo _tipoVeiculo);
+    Vaga(TipoVaga _tipo, TipoVeiculo _tipoVeiculo, EstadoVaga _estado = EstadoVaga::LIVRE);
 
     /** @brief Retorna a categoria da vaga. */
     TipoVaga getTipoVaga() const;

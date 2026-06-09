@@ -17,8 +17,6 @@ double Pagamento::calcularValorTotal()
 {
     if (this->pago)
     {
-        throw std::logic_error("Erro: Este ticket ja foi pago.");
-
         return this->valorTotal;
     }
 

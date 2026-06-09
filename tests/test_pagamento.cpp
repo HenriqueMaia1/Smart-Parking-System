@@ -12,7 +12,7 @@ TEST_CASE("Construtor inicializa pagamento corretamente")
     Veiculo veiculo("123MG", "Corola", TipoVeiculo::CARRO, TipoVaga::PADRAO);
     Vaga vaga(TipoVaga::PADRAO, TipoVeiculo::CARRO, EstadoVaga::LIVRE);
 
-    TicketEstacionamento ticket("2026-05-13T10:00:00", &veiculo, &vaga);
+    TicketEstacionamento ticket(&veiculo, &vaga);
 
     Pagamento pagamento(&ticket, &tarifa);
 
@@ -27,7 +27,7 @@ TEST_CASE("Pagamento - Calculo de permanencia muito curta")
     Veiculo veiculo("123MG", "Corola", TipoVeiculo::CARRO, TipoVaga::PADRAO);
     Vaga vaga(TipoVaga::PADRAO, TipoVeiculo::CARRO, EstadoVaga::LIVRE);
 
-    TicketEstacionamento ticket("2026-05-13T10:00:00", &veiculo, &vaga);
+    TicketEstacionamento ticket(&veiculo, &vaga);
 
     Pagamento pagamento(&ticket, &tarifaCarro);
 
@@ -43,7 +43,7 @@ TEST_CASE("Pagamento - Mudanca de estado interno depois do calculo")
     Veiculo veiculo("123MG", "Corola", TipoVeiculo::CARRO, TipoVaga::PADRAO);
     Vaga vaga(TipoVaga::PADRAO, TipoVeiculo::CARRO, EstadoVaga::LIVRE);
 
-    TicketEstacionamento ticket("2026-05-13T10:00:00", &veiculo, &vaga);
+    TicketEstacionamento ticket(&veiculo, &vaga);
 
     Pagamento pagamento(&ticket, &tarifaCarro);
 
@@ -59,7 +59,7 @@ TEST_CASE("Pagamento - Impedir cobrar duas vezes")
     Veiculo veiculo("123MG", "Corola", TipoVeiculo::CARRO, TipoVaga::PADRAO);
     Vaga vaga(TipoVaga::PADRAO, TipoVeiculo::CARRO, EstadoVaga::LIVRE);
 
-    TicketEstacionamento ticket("2026-05-13T10:00:00", &veiculo, &vaga);
+    TicketEstacionamento ticket(&veiculo, &vaga);
 
     Pagamento pagamento(&ticket, &tarifaCarro);
 
@@ -76,7 +76,7 @@ TEST_CASE("Pagamento - Consulta do valor parcial (valorAteAgora)")
     Veiculo veiculo("123MG", "Corola", TipoVeiculo::CARRO, TipoVaga::PADRAO);
     Vaga vaga(TipoVaga::PADRAO, TipoVeiculo::CARRO, EstadoVaga::LIVRE);
 
-    TicketEstacionamento ticket("2026-05-13T10:00:00", &veiculo, &vaga);
+    TicketEstacionamento ticket(&veiculo, &vaga);
 
     Pagamento pagamento(&ticket, &tarifaCarro);
 
@@ -97,7 +97,7 @@ TEST_CASE("Pagamento - O valor parcial e congelado depois do pagamento da conta"
     Veiculo veiculo("123MG", "Corola", TipoVeiculo::CARRO, TipoVaga::PADRAO);
     Vaga vaga(TipoVaga::PADRAO, TipoVeiculo::CARRO, EstadoVaga::LIVRE);
 
-    TicketEstacionamento ticket("2026-05-13T10:00:00", &veiculo, &vaga);
+    TicketEstacionamento ticket(&veiculo, &vaga);
 
     Pagamento pagamento(&ticket, &tarifaCarro);
 

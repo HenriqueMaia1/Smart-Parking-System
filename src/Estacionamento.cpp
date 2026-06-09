@@ -260,6 +260,6 @@ void Estacionamento::liberarVaga(int indice)
         throw std::runtime_error("A vaga ja esta livre.");
     }
 
-    vagas[indice].setVeiculo(nullptr);
+    
     vagas[indice].liberarVaga();
 }
