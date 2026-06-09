@@ -246,7 +246,6 @@ void Estacionamento::ocuparVaga(int indice, const Veiculo &veiculo)
     }
 
     vagas[indice].setVeiculo(&veiculo);
-    vagas[indice].setEstadoVaga(EstadoVaga::OCUPADA);
 }
 
 void Estacionamento::liberarVaga(int indice)
@@ -262,5 +261,5 @@ void Estacionamento::liberarVaga(int indice)
     }
 
     vagas[indice].setVeiculo(nullptr);
-    vagas[indice].setEstadoVaga(EstadoVaga::LIVRE);
+    vagas[indice].liberarVaga();
 }
