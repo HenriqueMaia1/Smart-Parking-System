@@ -4,6 +4,7 @@
 #include <ctime>
 #include <iomanip>
 #include <sstream>
+#include <stdexcept>
 
 
 // ------------- FUNCOES AUXILIARES -------------
@@ -11,9 +12,14 @@
 //retorna o horario atual formatado como string
 
 static std::string horarioAtual() {
+    
     auto agora = std::chrono::system_clock::now();
     std::time_t t = std::chrono::system_clock::to_time_t(agora);
     std::tm* tempoLocal = std::localtime(&t);
+
+    if (tempoLocal == nullptr) {
+        throw std::runtime_error("horarioAtual: falha ao obter o horario local.");
+    }
 
     std::ostringstream horarioFormatado;
     horarioFormatado << std::put_time(tempoLocal, "%Y-%m-%d %H:%M:%S"); //ex: 2026-05-28 12:12:12
@@ -30,13 +36,35 @@ static std::time_t stringParaTime(const std::string& horario) {
     std::istringstream iss(horario);
     
     iss >> std::get_time(&time, "%Y-%m-%d %H:%M:%S");
+
+    if (iss.fail()) {
+        
+        throw std::invalid_argument("stringParaTime: formato invalido: " + horario);
+    }
     
     time.tm_isdst = -1; // horario de verao
+
+    std::time_t resultado = std::mktime(&time);
     
-    return std::mktime(&time);
+    if (resultado == -1) {
+        
+        throw std::runtime_error("stringParaTime: nao foi possivel converter: " + horario);
+    }
+
+    return resultado;
 }
 
 TicketEstacionamento::TicketEstacionamento(Veiculo* veiculo, Vaga* vaga) {
+
+    if (veiculo == nullptr) {
+        
+        throw std::invalid_argument("TicketEstacionamento: veiculo nulo.");
+    }
+    
+    if (vaga == nullptr) {
+        
+        throw std::invalid_argument("TicketEstacionamento: vaga nula.");
+    }
 
     this->horarioEntrada = horarioAtual();
     this->horarioSaida = "";
@@ -72,7 +100,9 @@ Vaga* TicketEstacionamento::getVaga() const {
 
 void TicketEstacionamento::encerrarPermanencia() {
 
-    
+    if (this->ativo == false) {
+        throw std::logic_error("encerrarPermanencia: ticket ja encerrado.");
+    }
 
     this->horarioSaida = horarioAtual();
 
@@ -88,6 +118,11 @@ long TicketEstacionamento::calcularTempoPermanencia() const {
         std::time_t saida = stringParaTime(horarioSaida);
 
         double segundos = std::difftime(saida, entrada);
+
+        if (segundos < 0) {
+            
+            throw std::logic_error("calcularTempoPermanencia: saida anterior a entrada.");
+        }
 
         return static_cast<long> (segundos);
     }
