@@ -2,9 +2,16 @@
 
 #include <stdexcept>
 
-// ====================== CONSTRUTOR ======================
+// ====================== CONSTRUTOR REFINADO ======================
 
 Veiculo::Veiculo(const std::string& placa, const std::string& modelo, TipoVeiculo tipoVeiculo, TipoVaga tipoVaga) {
+    
+    if (placa.empty()) {
+        throw std::invalid_argument("Erro: A placa do veiculo nao pode ser vazia.");
+    }
+    if (modelo.empty()) {
+        throw std::invalid_argument("Erro: O modelo do veiculo nao pode ser vazio.");
+    }
 
     this->placa = placa;
     this->modelo = modelo;
@@ -14,24 +21,24 @@ Veiculo::Veiculo(const std::string& placa, const std::string& modelo, TipoVeicul
 
 // ====================== GETTERS ======================
 
-    std::string Veiculo::getPlaca() const {
-        return placa;
-    }
+std::string Veiculo::getPlaca() const {
+    return placa;
+}
 
-    std::string Veiculo::getModelo() const {
-        return modelo;
-    }
+std::string Veiculo::getModelo() const {
+    return modelo;
+}
 
-    TipoVeiculo Veiculo::getTipoVeiculo() const {
-        return tipoVeiculo;
-    }
+TipoVeiculo Veiculo::getTipoVeiculo() const {
+    return tipoVeiculo;
+}
 
-    TipoVaga Veiculo::getTipoVaga() const {
-        return tipoVaga;
-    }
+TipoVaga Veiculo::getTipoVaga() const {
+    return tipoVaga;
+}
 
-// ====================== EXIBIR DE DADOS ======================
-// exibe dados do veiculo
+// ====================== EXIBIR DADOS ======================
+// exibe dados do veiclo
 
 void Veiculo::exibirDados() const {
     std::cout << "=== Dados do Veiculo ===" << std::endl;
@@ -56,5 +63,8 @@ void Veiculo::exibirDados() const {
 // verifica se a placa fornecida corresponde a do veiculo
 
 bool Veiculo::placaCorresponde(const std::string& placaConsulta) const {
+    if (placaConsulta.empty()) {
+        throw std::invalid_argument("Erro: A placa para verificacao nao pode ser vazia.");
+    }
     return placa == placaConsulta;
 }
