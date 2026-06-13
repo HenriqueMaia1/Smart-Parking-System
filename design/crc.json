@@ -5,17 +5,20 @@
     "subclasses": "",
     "type": 1,
     "responsibilities": [
-      "Numero de vagas",
+      "Numero total de vagas",
       "Numero de pisos",
-      "Numero de tipos de vaga",
-      "tempo tolerancia",
+      "Numero de vagas por categoria",
+      "Tempo de tolerancia",
+      "Gerenciar tarifas (adicionar e consultar)",
+      "Ocupar e liberar vagas",
       "Consultar vagas livres e ocupadas",
-      "atualizar cadastro do estacionamento",
-      "fornecer dados gerais para relatorios"
+      "Atualizar cadastro do estacionamento",
+      "Fornecer dados gerais para relatorios"
     ],
     "collaborators": [
       "Vaga",
       "Tarifa",
+      "Veiculo",
       "Relatorio"
     ]
   },
@@ -26,15 +29,15 @@
     "type": 1,
     "responsibilities": [
       "Tipo de vaga",
-      "Tipo de veiculo",
-      "Estado",
+      "Tipo de veiculo compativel",
+      "Estado (livre, ocupada, reservada)",
+      "Associar e guardar o veiculo estacionado",
       "Reservar vaga",
-      "liberar vaga",
-      "Informar piso/localização da vaga"
+      "Liberar vaga"
     ],
     "collaborators": [
-      "veiculo",
-      "estacionamento"
+      "Veiculo",
+      "Estacionamento"
     ]
   },
   {
@@ -44,13 +47,9 @@
     "type": 1,
     "responsibilities": [
       "Placa",
-      "modelo",
-      "Tipo de Veiculo",
-      "Tipo Vaga",
-      "Vaga Atual",
-      "Ticket Próprio",
-      "Se alocar a uma vaga durante a permanencia",
-      "Ser Associado a um Ticket",
+      "Modelo",
+      "Tipo de veiculo",
+      "Tipo de vaga a que tem direito",
       "Disponibilizar seus dados",
       "Ser identificado nas consultas por placa"
     ],
@@ -66,15 +65,15 @@
     "type": 1,
     "responsibilities": [
       "Horario de entrada",
-      "Horario de Saida",
+      "Horario de saida",
       "Calcular tempo de permanencia",
-      "Informar se estao no estacionamento ou nao",
-      "Encerrar permanencia apos saida"
+      "Informar se o veiculo esta no estacionamento ou nao",
+      "Encerrar permanencia apos a saida"
     ],
     "collaborators": [
       "Veiculo",
-      "Pagamento",
-      "Vaga"
+      "Vaga",
+      "Pagamento"
     ]
   },
   {
@@ -83,11 +82,10 @@
     "subclasses": "",
     "type": 1,
     "responsibilities": [
-      "Calcular valor total a pagar",
-      "Consultar tarifa ",
-      "informar valor",
-      "Confirmar pagamento",
-      "Autorizar saida"
+      "Calcular o valor total a pagar",
+      "Consultar a tarifa aplicada",
+      "Informar o valor parcial ate o momento",
+      "Confirmar o pagamento"
     ],
     "collaborators": [
       "TicketEstacionamento",
@@ -102,10 +100,9 @@
     "responsibilities": [
       "Tipo de veiculo",
       "Valor por hora",
-      "cadastrar tarifa",
-      "alterar tarifa",
-      "Fornecer valor por hora",
-      ""
+      "Cadastrar tarifa",
+      "Alterar tarifa",
+      "Fornecer o valor por hora"
     ],
     "collaborators": [
       "Pagamento",
@@ -120,14 +117,13 @@
     "responsibilities": [
       "Gerar lista de vagas",
       "Gerar lista de vagas vazias",
-      "Calcular Porcentagem de ocupacao por tipo de veiculo",
+      "Calcular porcentagem de ocupacao por tipo de veiculo",
       "Gerar relatorio para administrador",
       "Gerar relatorio para cliente"
     ],
     "collaborators": [
-      "Estacionamento ",
-      "vaga",
-      "TicketEstacionamento"
+      "Estacionamento",
+      "Vaga"
     ]
   }
 ]

@@ -1,35 +1,35 @@
-1) Como (Administrador do Estacionamento) eu quero (cadastrar meu estacionamento) para (controlar as vagas no sistema)                   
+1) Como (Administrador do Estacionamento) eu quero (cadastrar meu estacionamento) para (controlar as vagas no sistema)
 * Informar número de vagas de cada tipo
-* ⁠Adicionar o número de pisos de estacionamento 
-* ⁠Adicionar tarifa
-* ⁠Informar tolerância de tempo
-* ⁠Editar valores cadastrados (Tarifa, número de vagas, pisos e etc)
+* Adicionar o número de pisos de estacionamento
+* Adicionar tarifa
+* Informar tolerância de tempo
+* Editar valores cadastrados (Tarifa, número de vagas, pisos e etc)
 
 2) Como (Cliente) quero (Receber uma vaga) para (Estacionar)
-* Identificar tipo do veiculo 
-* ⁠Coletar informações do veículo(Placa, modelo, horário de entrada, etc)
-* ⁠Identificar necessidade de vaga especial 
-* ⁠Alocar para uma vaga condizente 
-* ⁠Se não tiver vaga, informar o cliente
+* Identificar tipo do veículo
+* Coletar informações do veículo (Placa, modelo, horário de entrada, etc)
+* Identificar necessidade de vaga especial
+* Alocar para uma vaga condizente
+* Se não tiver vaga, informar o cliente
 
 3) Como (Administrador do estacionamento) quero (Calcular valor do pagamento do cliente) para (cobrar)
-* Calcular tempo de permanência 
-* ⁠Verificar o valor da tarifa(Por hora) do veículo 
+* Calcular tempo de permanência
+* Verificar o valor da tarifa (Por hora) do veículo
 * Retornar valor total
-* ⁠Se tiver na tolerância de tempo, não cobrar
+* Se estiver na tolerância de tempo, não cobrar
 
-4) Como (Cliente) quero (Pagar o  valor devido) para (Sair do estacionamento)
-* ⁠Registrar horário de saída 
-* ⁠Liberar saída com confirmação do pagamento 
-* ⁠Liberar vaga no sistema
+4) Como (Cliente) quero (Pagar o valor devido) para (Sair do estacionamento)
+* Registrar horário de saída
+* Liberar saída com confirmação do pagamento
+* Liberar vaga no sistema
 
 5) Como (Administrador do estacionamento) quero (Gerar um relatório) para (Obter informações do estacionamento)
-* Lista de vagas ocupadas 
-* Lista de vagas vazias 
-* ⁠Porcentagem de tipos de veículo que ocupam as vagas do estacionamento
-* ⁠Comparar ocupação entre os pisos
+* Gerar a lista de todas as vagas e seus estados
+* Gerar a lista de vagas livres
+* Mostrar a quantidade de vagas livres e ocupadas
+* Porcentagem dos tipos de veículo que ocupam as vagas do estacionamento
 
-6) Como (Cliente) quero (Consultar o sistema) para (Obter informações sobre o veículo )
-* Qual vaga o veículo está 
-* ⁠Quanto tempo o veículo está no estacionamento 
-* ⁠Qual o preço até o momento
+6) Como (Cliente) quero (Consultar o sistema) para (Obter informações sobre o veículo)
+* Qual vaga o veículo está
+* Quanto tempo o veículo está no estacionamento
+* Qual o preço até o momento
