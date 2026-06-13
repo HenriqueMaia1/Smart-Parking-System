@@ -128,3 +128,130 @@ static TipoVaga lerTipoVaga()
     std::cout << " Esse tipo nao e valido. Tente de novo.\n";
 }
 }
+
+//--------------------Funções que pegam strings que correspondem aos enums de tipos
+static std::string nomeTipoVeiculo(TipoVeiculo tipo)
+{
+    
+    if (tipo == TipoVeiculo::CARRO)
+    {
+        return "Carro";
+    }
+    else if (tipo == TipoVeiculo::CAMINHAO)
+    {
+        return "Caminhao";
+    }
+    else if (tipo == TipoVeiculo::MOTO)
+    {
+        return "Moto";
+    }
+
+    return "desconhecido";
+}
+
+static std::string nomeTipoVaga(TipoVaga tipo)
+{
+    if (tipo == TipoVaga::DEFICIENTE)
+    {
+        return "deficiente";
+    }
+    else if (tipo == TipoVaga::IDOSO)
+    {
+        return "idoso";
+    }
+    else if (tipo == TipoVaga::PADRAO)
+    {
+        return "Padrao";
+    }
+
+    return "desconhecido";
+}
+
+
+static void criarVagas(Estacionamento &estacionamento)
+{
+    for (int i = 0; i < estacionamento.getVagasDeficiente(); i++)
+        estacionamento.adicionarVaga(Vaga(TipoVaga::DEFICIENTE, TipoVeiculo::CARRO));
+    for (int i = 0; i < estacionamento.getVagasPadrao(); i++)
+        estacionamento.adicionarVaga(Vaga(TipoVaga::PADRAO, TipoVeiculo::CARRO));
+    for (int i = 0; i < estacionamento.getVagasIdoso(); i++)
+        estacionamento.adicionarVaga(Vaga(TipoVaga::IDOSO, TipoVeiculo::CARRO));
+}
+
+//Dado o tipo da vaga, encontra a primeira vaga livre desse tipo
+static int encontrarVagaLivrePorTipo(const Estacionamento &estacionamento, TipoVaga tipo)
+{
+    const std::vector<Vaga> &vagas = estacionamento.getListaVagas();
+    for (size_t i = 0; i < vagas.size(); i++)
+    {
+        if (vagas[i].getEstadoVaga() == EstadoVaga::LIVRE && vagas[i].getTipoVaga() == tipo)
+        {
+            return static_cast<int>(i);
+        }
+    }
+    return -1;
+}
+
+
+static Tarifa *encontrarTarifa(std::vector<Tarifa> &tarifas, TipoVeiculo tipo)
+{
+    for (Tarifa &t : tarifas)
+    {
+        if (t.getTipoVeiculo() == tipo)
+        {
+            return &t;
+        }
+    }
+    return nullptr;
+}
+
+//Edita configurações do estacionamento de acordo com a nova entrada do usuário
+static void editarConfiguracoes(Estacionamento &est)
+{
+    int pisos = lerInt("Novo numero de pisos: ");
+    int tol = lerInt("Nova tolerancia para saida (minutos): ");
+    try
+    {
+        est.atualizarCadastro(pisos, tol);
+        std::cout << "Configuracoes atualizadas (pisos=" << est.getPisos()
+                  << ", tolerancia para saida=" << est.getTolerancia() << " min).\n";
+    }
+    catch (const std::exception &e)
+    {
+        std::cout << "Erro: " << e.what() << "\n";
+    }
+}
+
+static void cadastrarOuAlterarTarifa(std::vector<Tarifa> &tarifas)
+{
+    TipoVeiculo tipo = lerTipoVeiculo();
+    double valor = lerDouble("Valor por hora (R$): ");
+    try
+    {
+        Tarifa *existente = encontrarTarifa(tarifas, tipo);
+        if (existente != nullptr)
+        {
+            existente->alterarTarifa(valor);
+            std::cout << "Tarifa de " << nomeTipoVeiculo(tipo) << " alterada.\n";
+        }
+        else
+        {
+            tarifas.push_back(Tarifa(tipo, valor));
+            std::cout << "Tarifa de " << nomeTipoVeiculo(tipo) << " cadastrada.\n";
+        }
+    }
+    catch (const std::exception &e)
+    {
+        std::cout << "Erro: " << e.what() << "\n";
+    }
+}
+
+static void listarTarifas(const std::vector<Tarifa> &tarifas)
+{
+    std::cout << "Tarifas cadastradas (R$/hora):\n";
+    for (const Tarifa &t : tarifas)
+    {
+        std::cout << "  " << nomeTipoVeiculo(t.getTipoVeiculo()) << ": R$ "
+                  << std::fixed << std::setprecision(2) << t.getValorPorHora() << "\n";
+    }
+}
