@@ -26,7 +26,6 @@ struct Sessao
     std::unique_ptr<TicketEstacionamento> ticket;
 };
 
-
 static void limparTela()
 {
     system("cls || clear");
@@ -88,51 +87,52 @@ static std::string lerLinha(const std::string &mensagem)
 
 static TipoVeiculo lerTipoVeiculo()
 {
-    while(true){
+    while (true)
+    {
 
-    
-    int comando = lerInt("Tipo de veiculo (0=Carro, 1=Moto, 2=Caminhao): ");
-    if (comando == 0)
-    {
-        return TipoVeiculo::CARRO;
+        int comando = lerInt("Tipo de veiculo (0=Carro, 1=Moto, 2=Caminhao): ");
+        if (comando == 0)
+        {
+            return TipoVeiculo::CARRO;
+        }
+        else if (comando == 1)
+        {
+            return TipoVeiculo::MOTO;
+        }
+        else if (comando == 2)
+        {
+            return TipoVeiculo::CAMINHAO;
+        }
+        std::cout << "Esse tipo nao e valido. Tende de novo.\n";
     }
-    else if (comando == 1)
-    {
-        return TipoVeiculo::MOTO;
-    }
-    else if (comando == 2)
-    {
-        return TipoVeiculo::CAMINHAO;
-    }
-    std::cout << "Esse tipo nao e valido. Tende de novo.\n";
-}
 }
 
 static TipoVaga lerTipoVaga()
 {
-    while(true){
-    int comando = lerInt("Tipo de vaga (0=Padrao/Comum, 1=Deficiente, 2=Idoso): ");
-    if (comando == 0)
+    while (true)
     {
-        return TipoVaga::PADRAO;
-    }
-    else if (comando == 1)
-    {
-        return TipoVaga::DEFICIENTE;
-    }
-    else if (comando == 2)
-    {
-        return TipoVaga::IDOSO;
-    }
+        int comando = lerInt("Tipo de vaga (0=Padrao/Comum, 1=Deficiente, 2=Idoso): ");
+        if (comando == 0)
+        {
+            return TipoVaga::PADRAO;
+        }
+        else if (comando == 1)
+        {
+            return TipoVaga::DEFICIENTE;
+        }
+        else if (comando == 2)
+        {
+            return TipoVaga::IDOSO;
+        }
 
-    std::cout << " Esse tipo nao e valido. Tente de novo.\n";
-}
+        std::cout << " Esse tipo nao e valido. Tente de novo.\n";
+    }
 }
 
 //--------------------Funções que pegam strings que correspondem aos enums de tipos
 static std::string nomeTipoVeiculo(TipoVeiculo tipo)
 {
-    
+
     if (tipo == TipoVeiculo::CARRO)
     {
         return "Carro";
@@ -167,7 +167,6 @@ static std::string nomeTipoVaga(TipoVaga tipo)
     return "desconhecido";
 }
 
-
 static void criarVagas(Estacionamento &estacionamento)
 {
     for (int i = 0; i < estacionamento.getVagasDeficiente(); i++)
@@ -178,7 +177,7 @@ static void criarVagas(Estacionamento &estacionamento)
         estacionamento.adicionarVaga(Vaga(TipoVaga::IDOSO, TipoVeiculo::CARRO));
 }
 
-//Dado o tipo da vaga, encontra a primeira vaga livre desse tipo
+// Dado o tipo da vaga, encontra a primeira vaga livre desse tipo
 static int encontrarVagaLivrePorTipo(const Estacionamento &estacionamento, TipoVaga tipo)
 {
     const std::vector<Vaga> &vagas = estacionamento.getListaVagas();
@@ -192,7 +191,6 @@ static int encontrarVagaLivrePorTipo(const Estacionamento &estacionamento, TipoV
     return -1;
 }
 
-
 static Tarifa *encontrarTarifa(std::vector<Tarifa> &tarifas, TipoVeiculo tipo)
 {
     for (Tarifa &t : tarifas)
@@ -205,7 +203,7 @@ static Tarifa *encontrarTarifa(std::vector<Tarifa> &tarifas, TipoVeiculo tipo)
     return nullptr;
 }
 
-//Edita configurações do estacionamento de acordo com a nova entrada do usuário
+// Edita configurações do estacionamento de acordo com a nova entrada do usuário
 static void editarConfiguracoes(Estacionamento &est)
 {
     int pisos = lerInt("Novo numero de pisos: ");
@@ -373,8 +371,8 @@ static void reservarVaga(Estacionamento &est)
     int num = lerInt("Numero da vaga para reservar: ");
     try
     {
-        Vaga *v = const_cast<Vaga *>(&est.getVaga(num - 1)); 
-        v->reservarVaga();                                   
+        Vaga *v = const_cast<Vaga *>(&est.getVaga(num - 1));
+        v->reservarVaga();
         std::cout << "Vaga " << num << " reservada.\n";
     }
     catch (const std::exception &e)
@@ -388,7 +386,7 @@ static void cancelarReserva(Estacionamento &est)
     int num = lerInt("Numero da vaga para cancelar a reserva: ");
     try
     {
-        const Vaga &v = est.getVaga(num - 1); 
+        const Vaga &v = est.getVaga(num - 1);
         if (v.getEstadoVaga() != EstadoVaga::RESERVADA)
         {
             std::cout << "A vaga " << num << " nao esta reservada.\n";
@@ -400,5 +398,129 @@ static void cancelarReserva(Estacionamento &est)
     catch (const std::exception &e)
     {
         std::cout << "Erro: " << e.what() << "\n";
+    }
+}
+// Funcao que consulta o veiculo pela placa
+static void consultarVeiculo(std::vector<Sessao> &sessoes,
+                             std::vector<Tarifa> &tarifas,
+                             int toleranciaMin)
+{
+    std::string placa = lerLinha("Placa do veiculo: ");
+    if (placa.empty())
+    {
+        std::cout << "Placa invalida (vazia).\n";
+        return;
+    }
+    for (Sessao &s : sessoes)
+    {
+        if (s.veiculo->placaCorresponde(placa))
+        {
+            long seg = s.ticket->calcularTempoPermanencia();
+            std::cout << "Veiculo " << placa << " esta na vaga " << (s.indiceVaga + 1) << ".\n";
+            std::cout << "Tempo de permanencia: " << seg << " segundo(s).\n";
+
+            Tarifa *tarifa = encontrarTarifa(tarifas, s.veiculo->getTipoVeiculo());
+            if (tarifa != nullptr)
+            {
+                Pagamento pagamento(s.ticket.get(), tarifa);
+                long tolSeg = static_cast<long>(toleranciaMin) * 60;
+                double mostrado = (seg <= tolSeg) ? 0.0 : pagamento.valorAteAgora();
+                std::cout << std::fixed << std::setprecision(2)
+                          << "Valor parcial: R$ " << mostrado;
+                if (seg <= tolSeg)
+                    std::cout << " (dentro da tolerancia para saida)";
+                std::cout << "\n";
+            }
+            return;
+        }
+    }
+    std::cout << "Nenhum veiculo com a placa '" << placa << "' esta estacionado.\n";
+}
+
+// funcao auxiliar que exibe os dados do veiculo
+static void exibirDadosVeiculo(std::vector<Sessao> &sessoes)
+{
+    std::string placa = lerLinha("Placa do veiculo: ");
+    if (placa.empty())
+    {
+        std::cout << "Placa invalida (vazia).\n";
+        return;
+    }
+    for (Sessao &s : sessoes)
+    {
+        if (s.veiculo->placaCorresponde(placa))
+        {
+            s.veiculo->exibirDados();
+            return;
+        }
+    }
+    std::cout << "Nenhum veiculo com a placa '" << placa << "' esta estacionado.\n";
+}
+
+// funcao auxiliar que exibe o menu de relatorios
+static void menuRelatorios(Estacionamento &est,
+                           std::vector<Sessao> &sessoes,
+                           std::vector<Tarifa> &tarifas)
+{
+    bool voltar = false;
+    while (!voltar)
+    {
+        limparTela();
+        std::cout << " RELATORIOS E CONSULTAS\n"
+                  << "1 - Relatorio do administrador\n"
+                  << "2 - Relatorio do cliente\n"
+                  << "3 - Listar todas as vagas\n"
+                  << "4 - Listar vagas livres\n"
+                  << "5 - Ocupacao por tipo de veiculo\n"
+                  << "6 - Consultar veiculo por placa\n"
+                  << "7 - Exibir dados de um veiculo\n"
+                  << "0 - Voltar\n";
+        int comando = lerInt("Escolha uma opcao: ");
+        std::cout << "\n";
+
+        if (comando == 1)
+        {
+            Relatorio(&est).gerarRelatorioAdministrador();
+            pausar();
+        }
+        else if (comando == 2)
+        {
+            Relatorio(&est).gerarRelatorioCliente();
+            pausar();
+        }
+        else if (comando == 3)
+        {
+            Relatorio(&est).gerarListaDeVagas();
+            pausar();
+        }
+        else if (comando == 4)
+        {
+            Relatorio(&est).gerarListaDeVagasVazias();
+            pausar();
+        }
+        else if (comando == 5)
+        {
+            Relatorio(&est).calcularPorcentagemOcupacaoPorTipo();
+            pausar();
+        }
+        else if (comando == 6)
+        {
+            consultarVeiculo(sessoes, tarifas, est.getTolerancia());
+            pausar();
+        }
+        else if (comando == 7)
+        {
+            exibirDadosVeiculo(sessoes);
+            pausar();
+        }
+        else if (comando == 0)
+        {
+            voltar = true;
+        }
+        else
+        {
+            std::cout << "Opcao invalida.\n";
+            pausar();
+        }
     }
 }
