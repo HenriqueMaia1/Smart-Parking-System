@@ -255,3 +255,150 @@ static void listarTarifas(const std::vector<Tarifa> &tarifas)
                   << std::fixed << std::setprecision(2) << t.getValorPorHora() << "\n";
     }
 }
+
+/ -------------------- registro de entrada de veiculos ---------------------------
+
+static void registrarEntrada(Estacionamento &est, std::vector<Sessao> &sessoes)
+{
+    std::string placa = lerLinha("Placa: ");
+    std::string modelo = lerLinha("Modelo: ");
+    TipoVeiculo tv = lerTipoVeiculo();
+    TipoVaga tvaga = lerTipoVaga();
+
+    int indice = encontrarVagaLivrePorTipo(est, tvaga);
+    if (indice < 0)
+    {
+        std::cout << "Nao ha vaga do tipo " << nomeTipoVaga(tvaga) << " disponivel.\n";
+        return;
+    }
+
+    try
+    {
+        std::unique_ptr<Veiculo> veiculo(new Veiculo(placa, modelo, tv, tvaga));
+        est.ocuparVaga(indice, *veiculo);
+
+        Vaga *vagaPtr = const_cast<Vaga *>(&est.getVaga(indice));
+        std::unique_ptr<TicketEstacionamento> ticket(
+            new TicketEstacionamento(veiculo.get(), vagaPtr));
+
+        std::cout << "Entrada registrada na vaga " << (indice + 1)
+                  << " (" << nomeTipoVaga(tvaga) << ") as "
+                  << ticket->getHorarioEntrada() << ".\n";
+
+        sessoes.push_back(Sessao{indice, std::move(veiculo), std::move(ticket)});
+    }
+    catch (const std::exception &e)
+    {
+        std::cout << "Erro ao registrar entrada: " << e.what() << "\n";
+    }
+}
+
+// -------------------- registro de saida de veiculos ---------------------------
+
+static void registrarSaida(Estacionamento &est,
+                           std::vector<Sessao> &sessoes,
+                           std::vector<Tarifa> &tarifas)
+{
+    std::string placa = lerLinha("Placa do veiculo que vai sair: ");
+    if (placa.empty())
+    {
+        std::cout << "Placa invalida (vazia).\n";
+        return;
+    }
+
+    for (size_t i = 0; i < sessoes.size(); i++)
+    {
+        if (!sessoes[i].veiculo->placaCorresponde(placa))
+        {
+            continue;
+        }
+
+        Tarifa *tarifa = encontrarTarifa(tarifas, sessoes[i].veiculo->getTipoVeiculo());
+        if (tarifa == nullptr)
+        {
+            std::cout << "Nao ha tarifa cadastrada para esse tipo de veiculo.\n";
+            return;
+        }
+
+        try
+        {
+            Pagamento pagamento(sessoes[i].ticket.get(), tarifa);
+
+            long segParcial = sessoes[i].ticket->calcularTempoPermanencia();
+            double parcial = pagamento.valorAteAgora();
+            long tolSeg = static_cast<long>(est.getTolerancia()) * 60;
+            double parcialMostrado = (segParcial <= tolSeg) ? 0.0 : parcial;
+
+            std::cout << "Tempo ate agora: " << segParcial << " segundo(s).\n";
+            std::cout << std::fixed << std::setprecision(2)
+                      << "Valor a pagar: R$ " << parcialMostrado;
+            if (segParcial <= tolSeg)
+                std::cout << " (dentro da tolerancia para saida)";
+            std::cout << "\n";
+
+            int conf = lerInt("Confirmar pagamento e liberar saida? (1=Sim, 0=Nao): ");
+            if (conf != 1)
+            {
+                std::cout << "Saida cancelada. Veiculo permanece estacionado.\n";
+                return;
+            }
+
+            double valor = pagamento.calcularValorTotal(); // encerra o ticket
+            long seg = sessoes[i].ticket->calcularTempoPermanencia();
+            double valorFinal = (seg <= tolSeg) ? 0.0 : valor;
+
+            est.liberarVaga(sessoes[i].indiceVaga);
+
+            std::cout << std::fixed << std::setprecision(2)
+                      << "Pagamento confirmado. Valor cobrado: R$ " << valorFinal << ".\n";
+            std::cout << "Vaga " << (sessoes[i].indiceVaga + 1) << " liberada.\n";
+
+            sessoes.erase(sessoes.begin() + i);
+        }
+        catch (const std::exception &e)
+        {
+            std::cout << "Erro ao registrar saida: " << e.what() << "\n";
+        }
+        return;
+    }
+
+    std::cout << "Nenhum veiculo com a placa '" << placa << "' esta estacionado.\n";
+}
+
+// -------------------- reserva e cancelamento de vagas ---------------------------
+
+static void reservarVaga(Estacionamento &est)
+{
+    Relatorio(&est).gerarListaDeVagas();
+    int num = lerInt("Numero da vaga para reservar: ");
+    try
+    {
+        Vaga *v = const_cast<Vaga *>(&est.getVaga(num - 1)); 
+        v->reservarVaga();                                   
+        std::cout << "Vaga " << num << " reservada.\n";
+    }
+    catch (const std::exception &e)
+    {
+        std::cout << "Erro: " << e.what() << "\n";
+    }
+}
+
+static void cancelarReserva(Estacionamento &est)
+{
+    int num = lerInt("Numero da vaga para cancelar a reserva: ");
+    try
+    {
+        const Vaga &v = est.getVaga(num - 1); 
+        if (v.getEstadoVaga() != EstadoVaga::RESERVADA)
+        {
+            std::cout << "A vaga " << num << " nao esta reservada.\n";
+            return;
+        }
+        est.liberarVaga(num - 1);
+        std::cout << "Reserva da vaga " << num << " cancelada.\n";
+    }
+    catch (const std::exception &e)
+    {
+        std::cout << "Erro: " << e.what() << "\n";
+    }
+}
