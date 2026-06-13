@@ -5,7 +5,7 @@
 # Para limpar tudo só digitar make clean
 
 CC = g++
-CFLAGS = -std=c++11 -Wall -Iinclude -MMD -MP
+CFLAGS = -std=c++11 -Wall -Iinclude -MMD -MP --coverage
 
 #Variaveis de diretórios
 TEST = tests
@@ -58,7 +58,7 @@ $(BUILD)/%.o: $(TEST)/%.cpp
 
 #Regra para limpar
 clean:
-	rm -rf $(BUILD)/*.o $(BUILD)/*.d $(TARGET) $(TEST_TARGET)
+	rm -rf $(BUILD)/*.o $(BUILD)/*.d $(BUILD)/*.gcno $(BUILD)/*.gcda $(TARGET) $(TEST_TARGET)
 
 #Inclui as dependencias
 -include $(DEPS)
