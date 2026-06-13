@@ -256,7 +256,7 @@ static void listarTarifas(const std::vector<Tarifa> &tarifas)
     }
 }
 
-/ -------------------- registro de entrada de veiculos ---------------------------
+// -------------------- registro de entrada de veiculos ---------------------------
 
 static void registrarEntrada(Estacionamento &est, std::vector<Sessao> &sessoes)
 {
