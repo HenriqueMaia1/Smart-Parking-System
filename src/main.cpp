@@ -524,3 +524,148 @@ static void menuRelatorios(Estacionamento &est,
         }
     }
 }
+static void menuAdministrador(Estacionamento &est, std::vector<Tarifa> &tarifas)
+{
+    bool voltar = false;
+    while (!voltar)
+    {
+        limparTela();
+        std::cout << "--------- EDITAR ESTACIONAMENTO ---------\n"
+                  << "1 - Editar pisos e tolerancia para saida\n"
+                  << "2 - Cadastrar/alterar tarifa\n"
+                  << "3 - Listar tarifas\n"
+                  << "0 - Voltar\n"
+                  << "-----------------------------------------\n";
+        int comando = lerInt("Escolha uma opcao: ");
+        std::cout << "\n";
+
+        if (comando == 1)
+        {
+            editarConfiguracoes(est);
+            pausar();
+        }
+        else if (comando == 2)
+        {
+            cadastrarOuAlterarTarifa(tarifas);
+            pausar();
+        }
+        else if (comando == 3)
+        {
+            listarTarifas(tarifas);
+            pausar();
+        }
+        else if (comando == 0)
+        {
+            voltar = true;
+        }
+        else
+        {
+            std::cout << "Opcao invalida.\n";
+            pausar();
+        }
+    }
+}
+
+static void imprimirMenu()
+{
+    std::cout << "=== Sistema de Estacionamento Inteligente - Grupo 17 ===\n\n"
+              << "=============== MENU ===============\n"
+              << "1 - Registrar entrada de veiculo\n"
+              << "2 - Registrar saida de veiculo\n"
+              << "3 - Reservar vaga\n"
+              << "4 - Cancelar reserva de vaga\n"
+              << "5 - Relatorios e consultas\n"
+              << "6 - Editar estacionamento\n"
+              << "0 - Sair\n"
+              << "====================================\n";
+}
+
+int main()
+{
+    limparTela();
+    std::cout << "=== Sistema de Estacionamento Inteligente - Grupo 17 ===\n\n";
+    std::cout << "-- Cadastro inicial do estacionamento --\n";
+
+    int total = lerInt("Numero total de vagas: ");
+    int pisos = lerInt("Numero de pisos: ");
+    int tolerancia = lerInt("Tolerancia para saida (minutos): ");
+    int vd = lerInt("Vagas para deficientes: ");
+    int vi = lerInt("Vagas para idosos: ");
+
+    int vp = total - vd - vi;
+    if (vp < 0)
+    {
+        std::cout << "Erro: a soma de vagas para deficientes e idosos excede o total.\n";
+        return 1;
+    }
+    std::cout << "Vagas normais (calculadas automaticamente): " << vp << "\n";
+
+    try
+    {
+        Estacionamento est(total, pisos, tolerancia, vd, vp, vi);
+        criarVagas(est);
+
+        std::vector<Tarifa> tarifas;
+        tarifas.push_back(Tarifa(TipoVeiculo::CARRO, 10.0));
+        tarifas.push_back(Tarifa(TipoVeiculo::MOTO, 5.0));
+        tarifas.push_back(Tarifa(TipoVeiculo::CAMINHAO, 20.0));
+
+        std::vector<Sessao> sessoes;
+
+        bool rodando = true;
+        while (rodando)
+        {
+            limparTela();
+            imprimirMenu();
+            int comando = lerInt("Escolha uma opcao: ");
+            std::cout << "\n";
+
+            if (comando == 1)
+            {
+                registrarEntrada(est, sessoes);
+                pausar();
+            }
+            else if (comando == 2)
+            {
+                registrarSaida(est, sessoes, tarifas);
+                pausar();
+            }
+            else if (comando == 3)
+            {
+                reservarVaga(est);
+                pausar();
+            }
+            else if (comando == 4)
+            {
+                cancelarReserva(est);
+                pausar();
+            }
+            else if (comando == 5)
+            {
+                menuRelatorios(est, sessoes, tarifas);
+            }
+            else if (comando == 6)
+            {
+                menuAdministrador(est, tarifas);
+            }
+            else if (comando == 0)
+            {
+                rodando = false;
+            }
+            else
+            {
+                std::cout << "Opcao invalida.\n";
+                pausar();
+            }
+        }
+    }
+    catch (const std::exception &e)
+    {
+        std::cout << "Erro ao configurar o estacionamento: " << e.what() << "\n";
+        return 1;
+    }
+
+    limparTela();
+    std::cout << "Encerrando o sistema.\n";
+    return 0;
+}
