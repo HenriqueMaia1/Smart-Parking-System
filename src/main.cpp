@@ -587,18 +587,47 @@ int main()
     std::cout << "-- Cadastro inicial do estacionamento --\n";
 
     int total = lerInt("Numero total de vagas: ");
+    while (total <= 0)
+    {
+        std::cout << "O numero total de vagas deve ser positivo. Tente novamente.\n";
+        total = lerInt("Numero total de vagas: ");
+    }
+
     int pisos = lerInt("Numero de pisos: ");
+    while (pisos <= 0)
+    {
+        std::cout << "O numero de pisos deve ser positivo. Tente novamente.\n";
+        pisos = lerInt("Numero de pisos: ");
+    }
+
     int tolerancia = lerInt("Tolerancia para saida (minutos): ");
+    while (tolerancia < 0)
+    {
+        std::cout << "A tolerancia para saida deve ser um valor positivo. Tente novamente.\n";
+        tolerancia = lerInt("Tolerancia para saida (minutos): ");
+    }
+
     int vd = lerInt("Vagas para deficientes: ");
+        while (vd < 0)
+        {
+            std::cout << "O numero de vagas para deficientes deve ser um valor positivo. Tente novamente.\n";
+            vd = lerInt("Vagas para deficientes: ");
+        }
     int vi = lerInt("Vagas para idosos: ");
+        while (vi < 0)
+        {
+            std::cout << "O numero de vagas para idosos deve ser um valor positivo. Tente novamente.\n";
+            vi = lerInt("Vagas para idosos: ");
+        }
 
     int vp = total - vd - vi;
-    if (vp < 0)
-    {
-        std::cout << "Erro: a soma de vagas para deficientes e idosos excede o total.\n";
-        return 1;
+      while(vp<0){
+        std::cout << "Erro: a soma de vagas para deficientes e idosos excede o total. Tente novamente.\n";
+        vd = lerInt("Vagas para deficientes: ");
+        vi = lerInt("Vagas para idosos: ");
+        vp = total - vd - vi;
     }
-    std::cout << "Vagas normais (calculadas automaticamente): " << vp << "\n";
+    
 
     try
     {
