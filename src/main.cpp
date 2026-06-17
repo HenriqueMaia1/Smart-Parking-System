@@ -129,44 +129,6 @@ static TipoVaga lerTipoVaga()
     }
 }
 
-//--------------------Funções que pegam strings que correspondem aos enums de tipos
-static std::string nomeTipoVeiculo(TipoVeiculo tipo)
-{
-
-    if (tipo == TipoVeiculo::CARRO)
-    {
-        return "Carro";
-    }
-    else if (tipo == TipoVeiculo::CAMINHAO)
-    {
-        return "Caminhao";
-    }
-    else if (tipo == TipoVeiculo::MOTO)
-    {
-        return "Moto";
-    }
-
-    return "desconhecido";
-}
-
-static std::string nomeTipoVaga(TipoVaga tipo)
-{
-    if (tipo == TipoVaga::DEFICIENTE)
-    {
-        return "deficiente";
-    }
-    else if (tipo == TipoVaga::IDOSO)
-    {
-        return "idoso";
-    }
-    else if (tipo == TipoVaga::PADRAO)
-    {
-        return "Padrao";
-    }
-
-    return "desconhecido";
-}
-
 static void criarVagas(Estacionamento &estacionamento)
 {
     for (int i = 0; i < estacionamento.getVagasDeficiente(); i++)
