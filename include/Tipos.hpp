@@ -33,21 +33,4 @@ enum class TipoVeiculo {
     CAMINHAO  ///< Veículo de grande porte.
 };
 
-/**
- * @brief Retorna o nome do tipo de veículo.
- * @param tipo Tipo de veículo.
- * @return Texto correspondente ("Carro", "Moto", "Caminhao") ou "desconhecido".
- */
-
- std::string nomeTipoVeiculo(TipoVeiculo tipo);
-
-/**
- * @brief Retorna o nome de um tipo de vaga.
- * @param tipo Tipo de vaga.
- * @return Texto correspondente ("Padrao", "deficiente", "idoso") ou "desconhecido".
- */
-
- std::string nomeTipoVaga(TipoVaga tipo);
-
-
 #endif
