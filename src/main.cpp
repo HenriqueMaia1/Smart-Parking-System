@@ -79,10 +79,18 @@ static double lerDouble(const std::string &mensagem)
 
 static std::string lerLinha(const std::string &mensagem)
 {
-    std::cout << mensagem;
     std::string linha;
-    std::getline(std::cin, linha);
-    return linha;
+    while (true)
+    {
+        std::cout << mensagem;
+        std::getline(std::cin, linha);
+        
+        if (!linha.empty()) {
+            return linha;
+        }
+        
+        std::cout << "Entrada invalida. O texto nao pode ser vazio. Tente novamente.\n";
+    }
 }
 
 static TipoVeiculo lerTipoVeiculo()
@@ -375,6 +383,12 @@ static void reservarVaga(Estacionamento &est)
         v->reservarVaga();
         std::cout << "Vaga " << num << " reservada.\n";
     }
+    catch(const std::out_of_range &e){
+        std::cout << e.what() << std::endl;
+    }
+    catch(const std::logic_error &e){
+        std::cout << e.what() << std::endl;
+    }
     catch (const std::exception &e)
     {
         std::cout << "Erro: " << e.what() << "\n";
@@ -394,6 +408,9 @@ static void cancelarReserva(Estacionamento &est)
         }
         est.liberarVaga(num - 1);
         std::cout << "Reserva da vaga " << num << " cancelada.\n";
+    }
+    catch(const std::out_of_range &e){
+        std::cout << e.what() << std::endl;
     }
     catch (const std::exception &e)
     {
@@ -415,22 +432,28 @@ static void consultarVeiculo(std::vector<Sessao> &sessoes,
     {
         if (s.veiculo->placaCorresponde(placa))
         {
-            long seg = s.ticket->calcularTempoPermanencia();
-            std::cout << "Veiculo " << placa << " esta na vaga " << (s.indiceVaga + 1) << ".\n";
-            std::cout << "Tempo de permanencia: " << seg << " segundo(s).\n";
-
-            Tarifa *tarifa = encontrarTarifa(tarifas, s.veiculo->getTipoVeiculo());
-            if (tarifa != nullptr)
+            try
             {
-                Pagamento pagamento(s.ticket.get(), tarifa);
-                long tolSeg = static_cast<long>(toleranciaMin) * 60;
-                double mostrado = (seg <= tolSeg) ? 0.0 : pagamento.valorAteAgora();
-                std::cout << std::fixed << std::setprecision(2)
-                          << "Valor parcial: R$ " << mostrado;
-                if (seg <= tolSeg)
-                    std::cout << " (dentro da tolerancia para saida)";
-                std::cout << "\n";
+                long seg = s.ticket->calcularTempoPermanencia();
+                std::cout << "Veiculo " << placa << " esta na vaga " << (s.indiceVaga + 1) << ".\n";
+                std::cout << "Tempo de permanencia: " << seg << " segundo(s).\n";
+
+                Tarifa *tarifa = encontrarTarifa(tarifas, s.veiculo->getTipoVeiculo());
+                if (tarifa != nullptr)
+                {
+                    Pagamento pagamento(s.ticket.get(), tarifa);
+                    long tolSeg = static_cast<long>(toleranciaMin) * 60;
+                    double mostrado = (seg <= tolSeg) ? 0.0 : pagamento.valorAteAgora();
+                    std::cout << std::fixed << std::setprecision(2)
+                              << "Valor parcial: R$ " << mostrado;
+                    if (seg <= tolSeg)
+                        std::cout << " (dentro da tolerancia para saida)";
+                    std::cout << "\n";
+                }
+            }catch(const std::exception &e){
+                std::cout << "Nao foi possivel consultar os valores: " << e.what() << "\n";
             }
+
             return;
         }
     }
@@ -608,26 +631,26 @@ int main()
     }
 
     int vd = lerInt("Vagas para deficientes: ");
-        while (vd < 0)
-        {
-            std::cout << "O numero de vagas para deficientes deve ser um valor positivo. Tente novamente.\n";
-            vd = lerInt("Vagas para deficientes: ");
-        }
+    while (vd < 0)
+    {
+        std::cout << "O numero de vagas para deficientes deve ser um valor positivo. Tente novamente.\n";
+        vd = lerInt("Vagas para deficientes: ");
+    }
     int vi = lerInt("Vagas para idosos: ");
-        while (vi < 0)
-        {
-            std::cout << "O numero de vagas para idosos deve ser um valor positivo. Tente novamente.\n";
-            vi = lerInt("Vagas para idosos: ");
-        }
+    while (vi < 0)
+    {
+        std::cout << "O numero de vagas para idosos deve ser um valor positivo. Tente novamente.\n";
+        vi = lerInt("Vagas para idosos: ");
+    }
 
     int vp = total - vd - vi;
-      while(vp<0){
+    while (vp < 0)
+    {
         std::cout << "Erro: a soma de vagas para deficientes e idosos excede o total. Tente novamente.\n";
         vd = lerInt("Vagas para deficientes: ");
         vi = lerInt("Vagas para idosos: ");
         vp = total - vd - vi;
     }
-    
 
     try
     {
