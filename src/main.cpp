@@ -48,6 +48,12 @@ static int lerInt(const std::string &mensagem)
         std::cout << mensagem;
         if (!(std::cin >> valor))
         {
+            if (std::cin.eof())
+            {
+                std::cout << "\nEntrada encerrada. Saindo do sistema.\n";
+                std::exit(0);
+            }
+
             std::cin.clear();
             std::cin.ignore(10000, '\n');
             std::cout << "Entrada invalida. Tente novamente.\n";
@@ -66,6 +72,11 @@ static double lerDouble(const std::string &mensagem)
         std::cout << mensagem;
         if (!(std::cin >> valor))
         {
+            if (std::cin.eof())
+            {
+                std::cout << "\nEntrada encerrada. Saindo do sistema.\n";
+                std::exit(0);
+            }
             std::cin.clear();
             std::cin.ignore(10000, '\n');
             std::cout << "Entrada invalida. Tente novamente.\n";
@@ -83,12 +94,17 @@ static std::string lerLinha(const std::string &mensagem)
     while (true)
     {
         std::cout << mensagem;
-        std::getline(std::cin, linha);
-        
-        if (!linha.empty()) {
+        if (!std::getline(std::cin, linha))
+        {
+            std::cout << "\nEntrada encerrada. Saindo do sistema.\n";
+            std::exit(0);
+        }
+
+        if (!linha.empty())
+        {
             return linha;
         }
-        
+
         std::cout << "Entrada invalida. O texto nao pode ser vazio. Tente novamente.\n";
     }
 }
@@ -221,6 +237,37 @@ static void editarConfiguracoes(Estacionamento &est)
         est.atualizarCadastro(pisos, tol);
         std::cout << "Configuracoes atualizadas (pisos=" << est.getPisos()
                   << ", tolerancia para saida=" << est.getTolerancia() << " min).\n";
+    }
+    catch (const std::exception &e)
+    {
+        std::cout << "Erro: " << e.what() << "\n";
+    }
+}
+
+// Edita a quantidade de vagas por categoria e reconstroi as vagas do estacionamento.
+static void editarDistribuicaoVagas(Estacionamento &est)
+{
+    std::cout << "Distribuicao atual -> Total: " << est.getTotalVagas()
+              << " | Deficiente: " << est.getVagasDeficiente()
+              << " | Padrao: " << est.getVagasPadrao()
+              << " | Idoso: " << est.getVagasIdoso() << "\n\n";
+
+    std::cout << "Atencao: so e possivel editar com TODAS as vagas livres "
+              << "(sem veiculos estacionados nem reservas).\n\n";
+
+    int vd = lerInt("Novas vagas para deficientes: ");
+    int vi = lerInt("Novas vagas para idosos: ");
+    int vp = lerInt("Novas vagas padrao: ");
+
+    int total = vd + vi + vp;
+
+    try
+    {
+        est.editarVagas(total, vd, vp, vi);
+        std::cout << "\nVagas atualizadas -> Total: " << est.getTotalVagas()
+                  << " | Deficiente: " << est.getVagasDeficiente()
+                  << " | Padrao: " << est.getVagasPadrao()
+                  << " | Idoso: " << est.getVagasIdoso() << "\n";
     }
     catch (const std::exception &e)
     {
@@ -383,10 +430,12 @@ static void reservarVaga(Estacionamento &est)
         v->reservarVaga();
         std::cout << "Vaga " << num << " reservada.\n";
     }
-    catch(const std::out_of_range &e){
+    catch (const std::out_of_range &e)
+    {
         std::cout << e.what() << std::endl;
     }
-    catch(const std::logic_error &e){
+    catch (const std::logic_error &e)
+    {
         std::cout << e.what() << std::endl;
     }
     catch (const std::exception &e)
@@ -409,7 +458,8 @@ static void cancelarReserva(Estacionamento &est)
         est.liberarVaga(num - 1);
         std::cout << "Reserva da vaga " << num << " cancelada.\n";
     }
-    catch(const std::out_of_range &e){
+    catch (const std::out_of_range &e)
+    {
         std::cout << e.what() << std::endl;
     }
     catch (const std::exception &e)
@@ -450,7 +500,9 @@ static void consultarVeiculo(std::vector<Sessao> &sessoes,
                         std::cout << " (dentro da tolerancia para saida)";
                     std::cout << "\n";
                 }
-            }catch(const std::exception &e){
+            }
+            catch (const std::exception &e)
+            {
                 std::cout << "Nao foi possivel consultar os valores: " << e.what() << "\n";
             }
 
@@ -555,8 +607,9 @@ static void menuAdministrador(Estacionamento &est, std::vector<Tarifa> &tarifas)
         limparTela();
         std::cout << "--------- EDITAR ESTACIONAMENTO ---------\n"
                   << "1 - Editar pisos e tolerancia para saida\n"
-                  << "2 - Cadastrar/alterar tarifa\n"
-                  << "3 - Listar tarifas\n"
+                  << "2 - Editar distribuicao de vagas\n"
+                  << "3 - Cadastrar/alterar tarifa\n"
+                  << "4 - Listar tarifas\n"
                   << "0 - Voltar\n"
                   << "-----------------------------------------\n";
         int comando = lerInt("Escolha uma opcao: ");
@@ -569,10 +622,15 @@ static void menuAdministrador(Estacionamento &est, std::vector<Tarifa> &tarifas)
         }
         else if (comando == 2)
         {
-            cadastrarOuAlterarTarifa(tarifas);
+            editarDistribuicaoVagas(est);
             pausar();
         }
         else if (comando == 3)
+        {
+            cadastrarOuAlterarTarifa(tarifas);
+            pausar();
+        }
+        else if (comando == 4)
         {
             listarTarifas(tarifas);
             pausar();
@@ -671,42 +729,49 @@ int main()
             imprimirMenu();
             int comando = lerInt("Escolha uma opcao: ");
             std::cout << "\n";
-
-            if (comando == 1)
+            try
             {
-                registrarEntrada(est, sessoes);
-                pausar();
+                if (comando == 1)
+                {
+                    registrarEntrada(est, sessoes);
+                    pausar();
+                }
+                else if (comando == 2)
+                {
+                    registrarSaida(est, sessoes, tarifas);
+                    pausar();
+                }
+                else if (comando == 3)
+                {
+                    reservarVaga(est);
+                    pausar();
+                }
+                else if (comando == 4)
+                {
+                    cancelarReserva(est);
+                    pausar();
+                }
+                else if (comando == 5)
+                {
+                    menuRelatorios(est, sessoes, tarifas);
+                }
+                else if (comando == 6)
+                {
+                    menuAdministrador(est, tarifas);
+                }
+                else if (comando == 0)
+                {
+                    rodando = false;
+                }
+                else
+                {
+                    std::cout << "Opcao invalida.\n";
+                    pausar();
+                }
             }
-            else if (comando == 2)
+            catch (const std::exception &e)
             {
-                registrarSaida(est, sessoes, tarifas);
-                pausar();
-            }
-            else if (comando == 3)
-            {
-                reservarVaga(est);
-                pausar();
-            }
-            else if (comando == 4)
-            {
-                cancelarReserva(est);
-                pausar();
-            }
-            else if (comando == 5)
-            {
-                menuRelatorios(est, sessoes, tarifas);
-            }
-            else if (comando == 6)
-            {
-                menuAdministrador(est, tarifas);
-            }
-            else if (comando == 0)
-            {
-                rodando = false;
-            }
-            else
-            {
-                std::cout << "Opcao invalida.\n";
+                std::cout << "Ocorreu um erro inesperado: " << e.what() << "\n";
                 pausar();
             }
         }
