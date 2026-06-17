@@ -124,6 +124,43 @@ void Estacionamento::configurarVagasPorCategoria(int vagasDeficiente, int vagasP
     this->vagasIdoso = vagasIdoso;
 }
 
+void Estacionamento::editarVagas(int total, int vagasDeficiente, int vagasPadrao, int vagasIdoso)
+{
+    if (total <= 0)
+        
+        throw std::invalid_argument("Total de vagas deve ser maior que zero.");
+
+    if (vagasDeficiente < 0 || vagasPadrao < 0 || vagasIdoso < 0)
+        
+        throw std::invalid_argument("Quantidade de vagas nao pode ser negativa.");
+
+    if (vagasDeficiente + vagasPadrao + vagasIdoso != total)
+        
+        throw std::invalid_argument("A soma das categorias deve ser igual ao total de vagas informado.");
+
+    for (const auto &vaga : vagas)
+    {
+        if (vaga.getEstadoVaga() != EstadoVaga::LIVRE)
+           
+            throw std::logic_error(
+                "Nao e possivel editar as vagas: existem vagas ocupadas ou reservadas. "
+                "Libere todas antes de reconfigurar.");
+    }
+
+    this->totalVagas = total;
+    this->vagasDeficiente = vagasDeficiente;
+    this->vagasPadrao = vagasPadrao;
+    this->vagasIdoso = vagasIdoso;
+
+    vagas.clear();
+    for (int i = 0; i < vagasDeficiente; i++)
+        vagas.push_back(Vaga(TipoVaga::DEFICIENTE, TipoVeiculo::CARRO));
+    for (int i = 0; i < vagasPadrao; i++)
+        vagas.push_back(Vaga(TipoVaga::PADRAO, TipoVeiculo::CARRO));
+    for (int i = 0; i < vagasIdoso; i++)
+        vagas.push_back(Vaga(TipoVaga::IDOSO, TipoVeiculo::CARRO));
+}
+
 // ====================== TARIFAS ======================
 
 void Estacionamento::adicionarTarifa(const Tarifa &tarifa)

@@ -99,6 +99,14 @@ public:
     void configurarVagasPorCategoria(int vagasDeficiente, int vagasPadrao, int vagasIdoso);
 
     /**
+     * @brief Edita a distribuição de vagas e reconstrói o vetor de vagas.
+     * Só pode ser usado com todas as vagas LIVRE.
+     * @throws std::invalid_argument valores negativos, total<=0 ou soma != total.
+     * @throws std::logic_error se houver vaga ocupada ou reservada.
+     */
+    void editarVagas(int total, int vagasDeficiente, int vagasPadrao, int vagasIdoso);
+
+    /**
      * @brief Adiciona uma tarifa à lista de tarifas do estacionamento.
      * @param tarifa Tarifa a ser adicionada.
      */

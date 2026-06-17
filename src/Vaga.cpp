@@ -2,7 +2,7 @@
 #include <stdexcept>
 
 Vaga::Vaga(TipoVaga _tipo, TipoVeiculo _tipoVeiculo, EstadoVaga _estado):
-tipo(_tipo), tipoVeiculo(_tipoVeiculo), estado(_estado), veiculo(nullptr){}
+tipo(_tipo), tipoVeiculo(_tipoVeiculo), veiculo(nullptr), estado(_estado){}
 
 TipoVaga Vaga::getTipoVaga() const{
     return this->tipo;
