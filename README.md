@@ -23,3 +23,13 @@ A proposta busca estruturar um sistema capaz de possibilitar o registro e o acom
 
 ## Motivação
 A escolha do tema se justifica pela sua aplicabilidade prática e pela possibilidade de trabalhar conceitos fundamentais da computação em um cenário realista. Sistemas de estacionamento envolvem controle de estado, regras de negócio e organização de dados, o que os torna adequados para consolidar conhecimentos de programação.
+
+## Ferramentas
+
+Utilizamos as seguintes linguagem e ferramentas no desenvolvimento do projeto:
+
+* Linguagem: C++11
+* Compilação: Makefile
+* Documentação: Doxygen 
+* Testes unitários: Doctest
+* Interface: CLI via terminal 
