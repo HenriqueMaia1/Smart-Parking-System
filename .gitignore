@@ -1,0 +1,7 @@
+cobertura*
+*.html
+*.css
+*.exe
+*.o
+*.obj
+*.out
